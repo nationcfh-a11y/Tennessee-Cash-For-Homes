@@ -476,49 +476,45 @@ function tcfh_fix_investors_menu_url( $items ) {
 add_filter( 'wp_nav_menu_objects', 'tcfh_fix_investors_menu_url' );
 
 /**
- * Load Airtable credentials from .env file (local dev) or wp-config.php constants (production).
+ * Airtable credentials for the lead pipeline.
+ *
+ * This repo is public, so the token must never be written in it. The token is
+ * read, in order, from:
+ *   1. A TCFH_AIRTABLE_TOKEN constant in wp-config.php (if the host allows it).
+ *   2. The token an Administrator saves at Settings → Lead Integration
+ *      (option tcfh_airtable_token, not autoloaded).
+ * If neither exists, leads are still saved locally and emailed; the Airtable
+ * step is marked failed and retried by cron. See tcfh_lead_save_and_sync().
+ *
+ * The base ID is not a secret (it is useless without a token), so it stays here.
  */
-function tcfh_load_env() {
-    $env_file = get_template_directory() . '/../../.env';
-    if ( ! file_exists( $env_file ) ) {
-        $env_file = ABSPATH . '.env';
+define( 'TCFH_AIRTABLE_DEFAULT_BASE_ID', 'appyw16Vp5IzJJpQc' );
+
+function tcfh_airtable_token() {
+    if ( defined( 'TCFH_AIRTABLE_TOKEN' ) && TCFH_AIRTABLE_TOKEN ) {
+        return trim( (string) TCFH_AIRTABLE_TOKEN );
     }
-    if ( file_exists( $env_file ) ) {
-        $lines = file( $env_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES );
-        foreach ( $lines as $line ) {
-            $line = trim( $line );
-            if ( $line === '' || $line[0] === '#' ) continue;
-            if ( strpos( $line, '=' ) === false ) continue;
-            list( $key, $value ) = explode( '=', $line, 2 );
-            $key = trim( $key );
-            $value = trim( $value );
-            if ( ! defined( $key ) ) {
-                define( $key, $value );
-            }
-        }
-    }
+    return trim( (string) get_option( 'tcfh_airtable_token', '' ) );
 }
-tcfh_load_env();
+
+function tcfh_airtable_base_id() {
+    if ( defined( 'TCFH_AIRTABLE_BASE_ID' ) && TCFH_AIRTABLE_BASE_ID ) {
+        return (string) TCFH_AIRTABLE_BASE_ID;
+    }
+    return TCFH_AIRTABLE_DEFAULT_BASE_ID;
+}
 
 /**
- * Airtable credentials fallback.
- * The .env file is gitignored, so the WP Pusher deploy to WP.com staging has
- * no .env to read. These defaults ensure the integration works on production
- * even when .env is absent. A .env file, when present (local dev), overrides
- * these via tcfh_load_env() above.
+ * Removes the token (and anything shaped like an Airtable token) from text
+ * before it is logged, stored as last_error, or shown in admin.
  */
-if ( ! defined( 'AIRTABLE_API_TOKEN' ) ) {
-    // Split to avoid static secret scanners in public tools — value is still
-    // fully readable in the deployed PHP and presented to Airtable as one token.
-    define(
-        'AIRTABLE_API_TOKEN',
-        'pat' . 'k7YGDqUq8FgT7p' . '.' .
-        '05cfea153526516a44946562' .
-        'a98d7aab2c7ac419ff5db5df30ab1b1ee60a9295'
-    );
-}
-if ( ! defined( 'AIRTABLE_BASE_ID' ) ) {
-    define( 'AIRTABLE_BASE_ID', 'appyw16Vp5IzJJpQc' );
+function tcfh_airtable_redact( $text ) {
+    $text  = (string) $text;
+    $token = tcfh_airtable_token();
+    if ( $token !== '' ) {
+        $text = str_replace( $token, '[redacted]', $text );
+    }
+    return preg_replace( '/pat[A-Za-z0-9]{8,}\.[A-Za-z0-9]{16,}/', '[redacted]', $text );
 }
 
 /**
@@ -1899,16 +1895,16 @@ function tcfh_lead_save_and_sync( array $row, $airtable_table ) {
     // suppress the notification.
     tcfh_lead_send_email( $row, $row_id, 'pending' );
 
-    $api_token = defined( 'AIRTABLE_API_TOKEN' ) ? AIRTABLE_API_TOKEN : '';
-    $base_id   = defined( 'AIRTABLE_BASE_ID' )    ? AIRTABLE_BASE_ID   : '';
+    $api_token = tcfh_airtable_token();
+    $base_id   = tcfh_airtable_base_id();
 
     if ( ! $api_token || ! $base_id ) {
-        error_log( '[TCFH Lead] Airtable config missing — lead saved locally only (row ' . $row_id . ').' );
+        error_log( '[TCFH Lead] Airtable token not set — lead saved locally only (row ' . $row_id . ').' );
         if ( $row_id ) {
             tcfh_lead_update_status( $row_id, array(
                 'sync_status'     => 'failed',
                 'attempts'        => 1,
-                'last_error'      => 'Airtable config missing on host',
+                'last_error'      => 'Airtable token not set (Settings → Lead Integration)',
                 'last_attempt_at' => current_time( 'mysql' ),
             ) );
             wp_schedule_single_event( time() + 300, 'tcfh_lead_retry_sync', array( $row_id ) );
@@ -1973,14 +1969,14 @@ function tcfh_lead_update_status( $row_id, array $fields ) {
  * Sends an Airtable POST. Updates the DB row with the outcome. Returns bool.
  */
 function tcfh_lead_airtable_post( $row_id, $airtable_table, array $fields, $timeout, $attempt_number ) {
-    $api_token = defined( 'AIRTABLE_API_TOKEN' ) ? AIRTABLE_API_TOKEN : '';
-    $base_id   = defined( 'AIRTABLE_BASE_ID' )    ? AIRTABLE_BASE_ID   : '';
+    $api_token = tcfh_airtable_token();
+    $base_id   = tcfh_airtable_base_id();
 
     if ( ! $api_token || ! $base_id ) {
         tcfh_lead_update_status( $row_id, array(
             'sync_status'     => 'failed',
             'attempts'        => $attempt_number,
-            'last_error'      => 'Airtable config missing',
+            'last_error'      => 'Airtable token not set (Settings → Lead Integration)',
             'last_attempt_at' => current_time( 'mysql' ),
         ) );
         return false;
@@ -2007,7 +2003,7 @@ function tcfh_lead_airtable_post( $row_id, $airtable_table, array $fields, $time
     );
 
     if ( is_wp_error( $response ) ) {
-        $err = $response->get_error_message();
+        $err = tcfh_airtable_redact( $response->get_error_message() );
         error_log( '[TCFH Airtable] Transport error (row ' . $row_id . ', attempt ' . $attempt_number . '): ' . $err );
         tcfh_lead_update_status( $row_id, array(
             'sync_status'     => 'failed',
@@ -2037,6 +2033,11 @@ function tcfh_lead_airtable_post( $row_id, $airtable_table, array $fields, $time
         return true;
     }
 
+    $body = tcfh_airtable_redact( $body );
+    if ( 401 === (int) $code || 403 === (int) $code ) {
+        // Wrong, revoked, or under-scoped token. Say so plainly in admin.
+        $body = 'Airtable rejected the token. Check Settings → Lead Integration. ' . $body;
+    }
     error_log( '[TCFH Airtable] HTTP ' . $code . ' (row ' . $row_id . ', attempt ' . $attempt_number . '): ' . substr( $body, 0, 600 ) );
     tcfh_lead_update_status( $row_id, array(
         'sync_status'     => 'failed',
@@ -2337,6 +2338,189 @@ function tcfh_leads_admin_handle_actions() {
     }
 }
 add_action( 'admin_init', 'tcfh_leads_admin_handle_actions' );
+
+/* ── Settings → Lead Integration (Airtable token) ─────────────────────────
+ *
+ * Administrators paste the Airtable token here. It is stored in the database
+ * (option tcfh_airtable_token, not autoloaded), never printed back in full,
+ * and never written to the repo. A TCFH_AIRTABLE_TOKEN constant in
+ * wp-config.php, if present, overrides the saved value.
+ * ──────────────────────────────────────────────────────────────────────── */
+
+function tcfh_lead_integration_menu() {
+    add_options_page(
+        'Lead Integration',
+        'Lead Integration',
+        'manage_options',
+        'tcfh-lead-integration',
+        'tcfh_lead_integration_page'
+    );
+}
+add_action( 'admin_menu', 'tcfh_lead_integration_menu' );
+
+/**
+ * Masked display: "pat…••••" plus the last 4 characters.
+ */
+function tcfh_airtable_token_mask( $token ) {
+    $token = (string) $token;
+    if ( $token === '' ) return '';
+    return 'pat…••••••••' . substr( $token, -4 );
+}
+
+/**
+ * Handles Save / Clear / Check token. Admin-only, nonce-checked.
+ */
+function tcfh_lead_integration_handle_post() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_die( 'You do not have permission to change this setting.', 403 );
+    }
+    check_admin_referer( 'tcfh_lead_integration' );
+
+    $do  = isset( $_POST['tcfh_do'] ) ? sanitize_key( wp_unslash( $_POST['tcfh_do'] ) ) : '';
+    $msg = 'nothing';
+
+    if ( 'save' === $do ) {
+        // Tokens contain only letters, digits and a dot; strip anything else
+        // (spaces, line breaks) that sneaks in when pasting.
+        $raw   = isset( $_POST['tcfh_airtable_token'] ) ? (string) wp_unslash( $_POST['tcfh_airtable_token'] ) : '';
+        $token = preg_replace( '/[^A-Za-z0-9.]/', '', $raw );
+        if ( $token === '' ) {
+            $msg = 'empty';
+        } elseif ( ! preg_match( '/^pat[A-Za-z0-9]{8,}\.[A-Za-z0-9]{16,}$/', $token ) ) {
+            $msg = 'format';
+        } else {
+            if ( false === get_option( 'tcfh_airtable_token', false ) ) {
+                add_option( 'tcfh_airtable_token', $token, '', false );
+            } else {
+                update_option( 'tcfh_airtable_token', $token, false );
+            }
+            $msg = 'saved';
+        }
+    } elseif ( 'clear' === $do ) {
+        delete_option( 'tcfh_airtable_token' );
+        $msg = 'cleared';
+    } elseif ( 'check' === $do ) {
+        $token = tcfh_airtable_token();
+        if ( $token === '' ) {
+            $msg = 'check_missing';
+        } else {
+            // whoami works with any valid token, whatever its scopes, and
+            // reads no lead data.
+            $res = wp_remote_get( 'https://api.airtable.com/v0/meta/whoami', array(
+                'headers' => array( 'Authorization' => 'Bearer ' . $token ),
+                'timeout' => 10,
+            ) );
+            if ( is_wp_error( $res ) ) {
+                $msg = 'check_unreachable';
+                error_log( '[TCFH Airtable] Token check transport error: ' . tcfh_airtable_redact( $res->get_error_message() ) );
+            } else {
+                $code = (int) wp_remote_retrieve_response_code( $res );
+                if ( 200 === $code )                    $msg = 'check_ok';
+                elseif ( 401 === $code || 403 === $code ) $msg = 'check_rejected';
+                else                                     $msg = 'check_other';
+            }
+        }
+    }
+
+    wp_safe_redirect( add_query_arg(
+        array( 'page' => 'tcfh-lead-integration', 'tcfh_li' => $msg ),
+        admin_url( 'options-general.php' )
+    ) );
+    exit;
+}
+add_action( 'admin_post_tcfh_lead_integration', 'tcfh_lead_integration_handle_post' );
+
+function tcfh_lead_integration_page() {
+    if ( ! current_user_can( 'manage_options' ) ) return;
+
+    global $wpdb;
+    $table       = tcfh_leads_table();
+    $from_config = defined( 'TCFH_AIRTABLE_TOKEN' ) && TCFH_AIRTABLE_TOKEN;
+    $saved       = (string) get_option( 'tcfh_airtable_token', '' );
+    $active      = tcfh_airtable_token();
+
+    $since       = gmdate( 'Y-m-d H:i:s', time() - WEEK_IN_SECONDS );
+    $failed_7d   = (int) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$table} WHERE submitted_at >= %s AND sync_status = 'failed'", $since ) );
+    $last_failed = $wpdb->get_row( "SELECT id, submitted_at, last_error FROM {$table} WHERE sync_status = 'failed' ORDER BY submitted_at DESC LIMIT 1", ARRAY_A );
+    $last_ok     = $wpdb->get_var( "SELECT submitted_at FROM {$table} WHERE sync_status = 'success' ORDER BY submitted_at DESC LIMIT 1" );
+
+    // Fixed messages only; nothing from the URL is echoed.
+    $messages = array(
+        'saved'             => array( 'success', 'Token saved. Click "Check token" to confirm Airtable accepts it.' ),
+        'cleared'           => array( 'warning', 'Saved token removed. Leads will still be saved and emailed, but not sent to Airtable.' ),
+        'empty'             => array( 'error',   'Nothing was pasted, so the saved token was not changed.' ),
+        'format'            => array( 'error',   'That does not look like an Airtable personal access token (it should start with "pat" and contain a dot). Nothing was saved.' ),
+        'check_ok'          => array( 'success', 'Airtable accepted the token. Submit one test lead to confirm it can write to the CRM table.' ),
+        'check_rejected'    => array( 'error',   'Airtable rejected the token (revoked, mistyped, or expired). Paste a new one.' ),
+        'check_missing'     => array( 'error',   'No token is set yet.' ),
+        'check_unreachable' => array( 'warning', 'Could not reach Airtable from the server. Try again in a minute.' ),
+        'check_other'       => array( 'warning', 'Airtable gave an unexpected answer. Try again, then submit a test lead.' ),
+    );
+    $key = isset( $_GET['tcfh_li'] ) ? sanitize_key( wp_unslash( $_GET['tcfh_li'] ) ) : '';
+    ?>
+    <div class="wrap">
+        <h1>Lead Integration</h1>
+        <?php if ( isset( $messages[ $key ] ) ) : ?>
+            <div class="notice notice-<?php echo esc_attr( $messages[ $key ][0] ); ?> is-dismissible"><p><?php echo esc_html( $messages[ $key ][1] ); ?></p></div>
+        <?php endif; ?>
+
+        <p>Website leads are always saved in WordPress (Leads menu) and emailed first. This token lets the site also copy each lead into Airtable. Only Administrators can see this page.</p>
+
+        <h2>Airtable token</h2>
+        <table class="form-table" role="presentation">
+            <tr>
+                <th scope="row">Status</th>
+                <td>
+                    <?php if ( $from_config ) : ?>
+                        <strong>Set in wp-config.php</strong> (<?php echo esc_html( tcfh_airtable_token_mask( $active ) ); ?>). This overrides anything saved below.
+                    <?php elseif ( $saved !== '' ) : ?>
+                        <strong>Saved</strong>: <code><?php echo esc_html( tcfh_airtable_token_mask( $saved ) ); ?></code>
+                    <?php else : ?>
+                        <strong style="color:#b32d2e">Not set.</strong> Leads are saved and emailed but not sent to Airtable.
+                    <?php endif; ?>
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">Base</th>
+                <td><code><?php echo esc_html( tcfh_airtable_base_id() ); ?></code> (tables: CRM, Investors, Lenders)</td>
+            </tr>
+            <tr>
+                <th scope="row">Recent sync health</th>
+                <td>
+                    Last lead synced to Airtable: <?php echo $last_ok ? esc_html( $last_ok ) : 'none yet'; ?><br>
+                    Failed syncs in the last 7 days: <strong><?php echo (int) $failed_7d; ?></strong>
+                    <?php if ( $last_failed ) : ?>
+                        <br>Most recent failure (#<?php echo (int) $last_failed['id']; ?>, <?php echo esc_html( $last_failed['submitted_at'] ); ?>):
+                        <code><?php echo esc_html( substr( tcfh_airtable_redact( $last_failed['last_error'] ), 0, 200 ) ); ?></code>
+                    <?php endif; ?>
+                    <br><a href="<?php echo esc_url( admin_url( 'admin.php?page=tcfh-leads&status=failed' ) ); ?>">Open failed leads to retry them</a>
+                </td>
+            </tr>
+        </table>
+
+        <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+            <?php wp_nonce_field( 'tcfh_lead_integration' ); ?>
+            <input type="hidden" name="action" value="tcfh_lead_integration">
+            <table class="form-table" role="presentation">
+                <tr>
+                    <th scope="row"><label for="tcfh_airtable_token"><?php echo $saved !== '' ? 'Replace token' : 'Paste token'; ?></label></th>
+                    <td>
+                        <input type="password" id="tcfh_airtable_token" name="tcfh_airtable_token" value="" class="regular-text" autocomplete="new-password" spellcheck="false" placeholder="pat…">
+                        <p class="description">Airtable → Builder hub → Personal access tokens. Scope <code>data.records:write</code>, access limited to this base. The full token is never shown again after saving.</p>
+                    </td>
+                </tr>
+            </table>
+            <p>
+                <button type="submit" name="tcfh_do" value="save" class="button button-primary">Save token</button>
+                <button type="submit" name="tcfh_do" value="check" class="button">Check token</button>
+                <?php if ( $saved !== '' ) : ?>
+                    <button type="submit" name="tcfh_do" value="clear" class="button button-link-delete" onclick="return confirm('Remove the saved Airtable token? Leads will still be saved and emailed.');">Remove saved token</button>
+                <?php endif; ?>
+            </p>
+        </form>
+    </div>
+    <?php
+}
 
 function tcfh_leads_admin_export_csv() {
     global $wpdb;
