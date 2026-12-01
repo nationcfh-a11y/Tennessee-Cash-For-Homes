@@ -605,10 +605,11 @@ function tcfh_handle_submit_investor() {
             'Preferred Market' => $market,
             'Strategy'         => $strategy,
             'Notes'            => $notes,
-            'Lead Source'      => 'Investors',
+            'Lead Source'      => 'Investors', // kept for the email; not sent to Airtable
         ),
     );
 
+    // Field names are translated for the Investors table in tcfh_investor_airtable_fields().
     $result = tcfh_lead_save_and_sync( $row, 'Investors' );
 
     wp_send_json_success( array(
@@ -1982,9 +1983,13 @@ function tcfh_lead_airtable_post( $row_id, $airtable_table, array $fields, $time
         return false;
     }
 
-    // Stamp a 'Submitted At' value if not already in the payload, so retried
-    // syncs preserve the original submission time.
-    if ( empty( $fields['Submitted At'] ) ) {
+    if ( 'Investors' === $airtable_table ) {
+        // The Investors table uses its own field names. Translate at send time
+        // so live submissions, retries and the one-time import all match it.
+        $fields = tcfh_investor_airtable_fields( $fields, tcfh_lead_submitted_at( $row_id ) );
+    } elseif ( empty( $fields['Submitted At'] ) ) {
+        // Stamp a 'Submitted At' value if not already in the payload, so retried
+        // syncs preserve the original submission time.
         $fields['Submitted At'] = current_time( 'c' );
     }
 
@@ -2196,6 +2201,83 @@ function tcfh_lead_do_retry( $row_id ) {
     }
 }
 add_action( 'tcfh_lead_retry_sync', 'tcfh_lead_do_retry', 10, 1 );
+
+/**
+ * Local (site time zone) submission time of a stored lead, as 'Y-m-d H:i:s'.
+ * Falls back to now when the row is missing (e.g. the DB insert failed).
+ */
+function tcfh_lead_submitted_at( $row_id ) {
+    global $wpdb;
+    $at = $row_id ? $wpdb->get_var( $wpdb->prepare( 'SELECT submitted_at FROM ' . tcfh_leads_table() . ' WHERE id = %d', (int) $row_id ) ) : '';
+    return $at ? (string) $at : current_time( 'mysql' );
+}
+
+/**
+ * Builds the Airtable record for the Investors table from a stored investor
+ * payload. Stored payloads use the form's own keys (Name, Email, Phone,
+ * Preferred Market, Strategy, Notes); the Investors table uses the names below.
+ * "Lead Source" is not sent (the table is investors-only).
+ */
+function tcfh_investor_airtable_fields( array $p, $submitted_local ) {
+    $pick = function ( $keys ) use ( $p ) {
+        foreach ( (array) $keys as $k ) {
+            if ( isset( $p[ $k ] ) && is_scalar( $p[ $k ] ) && trim( (string) $p[ $k ] ) !== '' ) {
+                return trim( (string) $p[ $k ] );
+            }
+        }
+        return '';
+    };
+
+    $fields = array(
+        'Full Name'                     => $pick( array( 'Full Name', 'Name' ) ),
+        'Email Address'                 => $pick( array( 'Email Address', 'Email' ) ),
+        'Phone Number'                  => $pick( array( 'Phone Number', 'Phone' ) ),
+        'Preferred Market'              => $pick( 'Preferred Market' ),
+        'Primary Strategy'              => $pick( array( 'Primary Strategy', 'Strategy' ) ),
+        'Anything Else We Should Know?' => $pick( array( 'Anything Else We Should Know?', 'Notes' ) ),
+        'Lead Status'                   => 'Not Called',
+        // Date-only field: send the local (Central) calendar date of submission.
+        'Submitted Date'                => substr( (string) $submitted_local, 0, 10 ),
+    );
+
+    return array_filter( $fields, function ( $v ) { return $v !== ''; } );
+}
+
+/**
+ * One-time catch-up for investor leads that never reached Airtable.
+ * Returns array( 'send' => rows, 'skip' => rows with 'dup_of' set ).
+ * A row is skipped as a duplicate when a LATER investor row has the same email.
+ */
+function tcfh_investor_import_plan() {
+    global $wpdb;
+    $table = tcfh_leads_table();
+    $all   = $wpdb->get_results(
+        "SELECT id, submitted_at, name, email, airtable_id, sync_status FROM {$table}
+          WHERE lead_type = 'investor' ORDER BY submitted_at ASC, id ASC",
+        ARRAY_A
+    );
+
+    $latest_by_email = array();
+    foreach ( $all as $r ) {
+        $key = strtolower( trim( $r['email'] ) );
+        if ( $key !== '' ) $latest_by_email[ $key ] = (int) $r['id'];
+    }
+
+    $plan = array( 'send' => array(), 'skip' => array() );
+    foreach ( $all as $r ) {
+        if ( $r['airtable_id'] !== '' || in_array( $r['sync_status'], array( 'success', 'skipped' ), true ) ) {
+            continue; // already in Airtable, or already handled
+        }
+        $key = strtolower( trim( $r['email'] ) );
+        if ( $key !== '' && $latest_by_email[ $key ] !== (int) $r['id'] ) {
+            $r['dup_of']    = $latest_by_email[ $key ];
+            $plan['skip'][] = $r;
+        } else {
+            $plan['send'][] = $r;
+        }
+    }
+    return $plan;
+}
 
 /**
  * Map a stored lead_type to the Airtable table name.
@@ -2422,8 +2504,43 @@ function tcfh_lead_integration_handle_post() {
         }
     }
 
+    $extra = array();
+    if ( 'import_investors' === $do ) {
+        // Lock so a double click can't send the same rows twice.
+        if ( get_transient( 'tcfh_investor_import_lock' ) ) {
+            $msg = 'import_busy';
+        } else {
+            set_transient( 'tcfh_investor_import_lock', 1, 5 * MINUTE_IN_SECONDS );
+            $plan = tcfh_investor_import_plan();
+            $ok = 0; $failed = 0; $skipped = 0;
+
+            foreach ( $plan['skip'] as $r ) {
+                tcfh_lead_update_status( (int) $r['id'], array(
+                    'sync_status'     => 'skipped',
+                    'last_error'      => 'Duplicate of #' . (int) $r['dup_of'] . ' (same email); not sent to Airtable.',
+                    'last_attempt_at' => current_time( 'mysql' ),
+                ) );
+                $skipped++;
+            }
+
+            global $wpdb;
+            foreach ( $plan['send'] as $r ) {
+                $row = $wpdb->get_row( $wpdb->prepare( 'SELECT * FROM ' . tcfh_leads_table() . ' WHERE id = %d', (int) $r['id'] ), ARRAY_A );
+                if ( ! $row || $row['airtable_id'] !== '' ) continue;
+                $payload = json_decode( $row['payload'], true );
+                if ( ! is_array( $payload ) ) $payload = array();
+                $sent = tcfh_lead_airtable_post( (int) $row['id'], 'Investors', $payload, TCFH_LEAD_RETRY_TIMEOUT, (int) $row['attempts'] + 1 );
+                $sent ? $ok++ : $failed++;
+            }
+
+            delete_transient( 'tcfh_investor_import_lock' );
+            $msg   = $failed ? 'import_partial' : 'import_done';
+            $extra = array( 'ok' => $ok, 'failed' => $failed, 'skipped' => $skipped );
+        }
+    }
+
     wp_safe_redirect( add_query_arg(
-        array( 'page' => 'tcfh-lead-integration', 'tcfh_li' => $msg ),
+        array_merge( array( 'page' => 'tcfh-lead-integration', 'tcfh_li' => $msg ), $extra ),
         admin_url( 'options-general.php' )
     ) );
     exit;
@@ -2455,8 +2572,21 @@ function tcfh_lead_integration_page() {
         'check_missing'     => array( 'error',   'No token is set yet.' ),
         'check_unreachable' => array( 'warning', 'Could not reach Airtable from the server. Try again in a minute.' ),
         'check_other'       => array( 'warning', 'Airtable gave an unexpected answer. Try again, then submit a test lead.' ),
+        'import_busy'       => array( 'warning', 'An import is already running. Wait a minute, then refresh this page.' ),
+        'import_done'       => array( 'success', '' ),
+        'import_partial'    => array( 'error',   '' ),
     );
     $key = isset( $_GET['tcfh_li'] ) ? sanitize_key( wp_unslash( $_GET['tcfh_li'] ) ) : '';
+    if ( 'import_done' === $key || 'import_partial' === $key ) {
+        $messages[ $key ][1] = sprintf(
+            'Investor import: %d sent to Airtable, %d skipped as duplicates, %d failed.%s',
+            isset( $_GET['ok'] ) ? (int) $_GET['ok'] : 0,
+            isset( $_GET['skipped'] ) ? (int) $_GET['skipped'] : 0,
+            isset( $_GET['failed'] ) ? (int) $_GET['failed'] : 0,
+            'import_partial' === $key ? ' See Leads → Failed for the error, then click the button again to retry only the failed ones.' : ''
+        );
+    }
+    $plan = tcfh_investor_import_plan();
     ?>
     <div class="wrap">
         <h1>Lead Integration</h1>
@@ -2518,6 +2648,35 @@ function tcfh_lead_integration_page() {
                 <?php endif; ?>
             </p>
         </form>
+
+        <?php if ( $plan['send'] || $plan['skip'] ) : ?>
+            <h2>Past investor leads not yet in Airtable</h2>
+            <p>These investor sign-ups are saved in WordPress but never reached the Airtable <strong>Investors</strong> table. Sending them creates one record each with Lead Status "Not Called" and the original submission date.</p>
+            <table class="widefat striped" style="max-width:640px">
+                <thead><tr><th>Lead #</th><th>Submitted</th><th>First name</th><th>Action</th></tr></thead>
+                <tbody>
+                <?php foreach ( array_merge( $plan['send'], $plan['skip'] ) as $r ) :
+                    $first = strtok( trim( $r['name'] ), " \t" ); ?>
+                    <tr>
+                        <td><?php echo (int) $r['id']; ?></td>
+                        <td><?php echo esc_html( $r['submitted_at'] ); ?></td>
+                        <td><?php echo esc_html( $first ?: '—' ); ?></td>
+                        <td><?php echo isset( $r['dup_of'] ) ? esc_html( 'Skip: duplicate of #' . (int) $r['dup_of'] ) : 'Send'; ?></td>
+                    </tr>
+                <?php endforeach; ?>
+                </tbody>
+            </table>
+            <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" style="margin-top:12px">
+                <?php wp_nonce_field( 'tcfh_lead_integration' ); ?>
+                <input type="hidden" name="action" value="tcfh_lead_integration">
+                <input type="hidden" name="tcfh_do" value="import_investors">
+                <button type="submit" class="button button-primary"
+                    onclick="this.disabled=true;this.form.submit();this.textContent='Sending… (up to a minute)';"
+                    <?php disabled( '' === tcfh_airtable_token() ); ?>>
+                    Send <?php echo count( $plan['send'] ); ?> past investor leads to Airtable
+                </button>
+            </form>
+        <?php endif; ?>
     </div>
     <?php
 }
