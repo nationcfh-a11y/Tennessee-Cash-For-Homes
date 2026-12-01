@@ -22,6 +22,12 @@ $tcfh_chambers = array(
         'url'  => 'https://mauryalliance.chambermaster.com/list/member/tennessee-cash-for-homes-14926',
         'logo' => 'maury-alliance-logo.webp',
     ),
+    'nashville' => array(
+        'name' => 'Nashville Area Chamber of Commerce',
+        'url'  => 'https://web.nashvillechamber.com/atlas/directory/category/real-estate/tennessee-cash-for-homes-25770',
+        'logo' => 'nashville-chamber-logo.webp', // the chamber's own "N" mark (its site icon), Dec 2026
+        'alt'  => 'Nashville Area Chamber of Commerce member',
+    ),
 );
 
 $tcfh_want = isset( $args['chambers'] ) ? (array) $args['chambers'] : array();
@@ -36,7 +42,7 @@ foreach ( $tcfh_keys as $tcfh_key ) :
     $tcfh_c = $tcfh_chambers[ $tcfh_key ];
     ?>
 <a class="chamber-badge<?php echo $tcfh_small ? ' chamber-badge--small' : ''; ?>" href="<?php echo esc_url( $tcfh_c['url'] ); ?>" target="_blank" rel="noopener">
-  <img class="chamber-badge__logo" src="<?php echo esc_url( get_template_directory_uri() . '/brand_assets/' . $tcfh_c['logo'] ); ?>" alt="<?php echo esc_attr( 'Proud member of the ' . $tcfh_c['name'] ); ?>" width="<?php echo $tcfh_img; ?>" height="<?php echo $tcfh_img; ?>" loading="lazy" decoding="async" />
+  <img class="chamber-badge__logo" src="<?php echo esc_url( get_template_directory_uri() . '/brand_assets/' . $tcfh_c['logo'] ); ?>" alt="<?php echo esc_attr( isset( $tcfh_c['alt'] ) ? $tcfh_c['alt'] : 'Proud member of the ' . $tcfh_c['name'] ); ?>" width="<?php echo $tcfh_img; ?>" height="<?php echo $tcfh_img; ?>" loading="lazy" decoding="async" />
   <span class="chamber-badge__text">
     <span class="chamber-badge__eyebrow">Proud Member of</span>
     <span class="chamber-badge__name"><?php echo esc_html( $tcfh_c['name'] ); ?></span>

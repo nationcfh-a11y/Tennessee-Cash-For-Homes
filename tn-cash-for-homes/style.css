@@ -6207,7 +6207,16 @@ div.related-posts,
   flex-wrap: wrap;
   gap: 12px;
 }
-.chamber-badges--small { margin-top: 18px; gap: 10px; }
+/* Small (difference section): a grid so every card is the same width and height,
+   two per row on wider screens, one per row on phones. */
+.chamber-badges--small {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
+  max-width: 500px;
+  margin-top: 18px;
+  gap: 10px;
+}
 .chamber-badge {
   display: flex;
   align-items: center;
@@ -6267,7 +6276,11 @@ div.related-posts,
   background: var(--green-light);
   color: var(--green-dark);
 }
+/* Small laptops: the difference text column is too narrow for two across */
+@media (min-width: 961px) and (max-width: 1199px) {
+  .chamber-badges--small { grid-template-columns: 1fr; max-width: 380px; }
+}
 @media (max-width: 760px) {
-  .chamber-badges--small .chamber-badge { flex: 1 1 100%; }
+  .chamber-badges--small { grid-template-columns: 1fr; max-width: none; }
   .chamber-badges--small .chamber-badge__name { max-width: none; }
 }

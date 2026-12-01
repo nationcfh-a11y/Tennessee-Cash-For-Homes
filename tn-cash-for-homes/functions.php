@@ -1015,6 +1015,7 @@ const TCFH_SAME_AS = array(
     'https://www.provenexpert.com/en-us/tennessee-cash-for-homes/',
     'https://springhillchambertn.chambermaster.com/list/member/tennessee-cash-for-homes-1659366',
     'https://mauryalliance.chambermaster.com/list/member/tennessee-cash-for-homes-14926',
+    'https://web.nashvillechamber.com/atlas/directory/category/real-estate/tennessee-cash-for-homes-25770',
     'https://www.facebook.com/p/Tennessee-Cash-For-Homes-61557645432215/',
     'https://www.instagram.com/tennesseecashforhomes/',
     'https://www.youtube.com/@TennesseeCashForHomes',
