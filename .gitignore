@@ -3,7 +3,7 @@
 gsc-exports/
 node_modules/
 gsc-dashboard/client_secret*.json
-gsc-dashboard/token.json
+gsc-dashboard/token.json*
 gsc-dashboard/venv/
 gsc-dashboard/data/
 
@@ -16,3 +16,6 @@ search-quick-wins/*.log
 
 # Python bytecode from importing the market stats builder
 market-stats/__pycache__/
+
+# Security audit report (contains internal findings; repo is public)
+security-audit/
