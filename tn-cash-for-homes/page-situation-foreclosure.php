@@ -6,6 +6,7 @@ $situation_title = 'Facing Foreclosure in Tennessee';
 $situation_slug = 'sell-my-house-foreclosure-tennessee';
 $situation_h1 = 'Sell Your House Fast Before Foreclosure in Tennessee';
 $situation_subheadline = 'If you have received foreclosure notices or are behind on payments time is critical. We can close fast enough to stop the process and get you cash before the auction date.';
+$situation_subheadline_short = 'We can close fast enough to stop the process.'; // one line shown on phones in the hero
 $situation_description_1 = 'Facing foreclosure is one of the most stressful situations a homeowner can go through. The constant calls from lenders, the fear of losing your home, and the uncertainty about what comes next can feel completely overwhelming. At Tennessee Cash For Homes we have helped hundreds of Tennessee homeowners in exactly your situation and we understand the urgency. We move fast because we know every day matters when you are facing foreclosure.';
 $situation_description_2 = 'The good news is that you have options even when it feels like you do not. Selling your house for cash before the foreclosure auction date is one of the fastest and most effective ways to stop the process, protect your credit, and walk away with money in your pocket. We can close in as little as 7 days which is fast enough to get ahead of most foreclosure timelines. There are no repairs needed, no agent fees, and no lengthy closing process, just a fair cash offer and a fast closing on your schedule.';
 $situation_bullets = [

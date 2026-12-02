@@ -1558,3 +1558,103 @@
 @media (min-width: 769px) {
   .mobile-callbar { display: none !important; }
 }
+
+
+/* =========================================================================
+   MOBILE HERO: whole offer form on the first screen (Dec 2026, "Option A")
+   Only hero sections marked .tcfh-mhero (heroes with the offer form).
+   Phone order: breadcrumb (city/county/compare), badge, headline, one-line
+   intro, full-width call button, checkmarks (main hero only), form; the
+   rest of the hero content follows below the form.
+   .tcfh-m = phone only, .tcfh-d = desktop only (desktop rule in style.css).
+   ========================================================================= */
+@media (max-width: 768px) {
+  .tcfh-d { display: none !important; }
+  .tcfh-m { display: revert !important; }
+
+  .tcfh-mhero { padding-top: 16px !important; padding-bottom: 24px !important; min-height: 0 !important; }
+  .tcfh-mhero :is(.hero__inner, .county-hero__inner, .sit-hero__inner, .fc-hero__grid) {
+    display: flex !important; flex-direction: column !important; gap: 0 !important; align-items: stretch !important;
+  }
+  .tcfh-mhero :is(.hero__content, .county-hero__content, .sit-hero__content, .fc-hero__content) { display: contents !important; }
+  .tcfh-mhero :is(.hero__content, .county-hero__content, .sit-hero__content, .fc-hero__content) > * { order: 6; margin-top: 0 !important; }
+  .tcfh-mhero .fc-hero__ctas { display: contents !important; }
+  .tcfh-mhero .fc-hero__ctas > * { order: 6; }
+
+  /* 1. Breadcrumb and badge on top */
+  .tcfh-mhero .breadcrumb { order: -1 !important; margin: 0 0 8px !important; padding: 0 !important; }
+  .tcfh-mhero :is(.hero__badge, .sit-hero__badge, .fc-hero__eyebrow) { order: 0 !important; align-self: flex-start !important; margin: 0 0 10px !important; }
+
+  /* 2. Headline, two lines at most */
+  .tcfh-mhero :is(.hero__title, .county-hero__title, .sit-hero__h1, .fc-hero__h1) {
+    order: 1; font-size: 27px !important; line-height: 1.15 !important; max-width: 100% !important; margin: 0 0 6px !important;
+  }
+  /* City, county, situation and foreclosure headlines: size from
+     tcfh_hero_h1_style() so each fits in 2 lines. How It Works has the
+     longest main-hero headline, so it scales with the screen width. */
+  .tcfh-mhero :is(.county-hero__title, .sit-hero__h1, .fc-hero__h1) { font-size: min(27px, var(--tcfh-h1, 7.5vw)) !important; }
+  .tcfh-mhero--long-title .hero__title { font-size: min(27px, 5.5vw) !important; }
+
+  /* 3. One-line intro (short line from tcfh_hero_intro) */
+  .tcfh-mhero :is(.hero__subtitle, .county-hero__subtitle, .sit-hero__sub, .fc-hero__sub) {
+    order: 2; font-size: 15px !important; line-height: 1.4 !important; margin: 0 0 10px !important; max-width: 100% !important;
+  }
+
+  /* 4. Call button: full width, clear with a white outline. The hero's own
+        "Get My Cash Offer" link is hidden since the form is right there. */
+  .tcfh-mhero :is(.hero__cta-row, .county-hero__cta-row) {
+    order: 3; display: flex !important; flex-direction: row !important; align-items: center !important;
+    gap: 0 !important; width: 100% !important; height: auto !important; min-height: 0 !important; margin: 0 0 10px !important; padding: 0 !important;
+  }
+  .tcfh-mhero :is(.hero__btn-primary, .county-hero__cta-row .btn-primary, .sit-hero__content > a.btn-primary) { display: none !important; }
+  .tcfh-mhero .fc-hero__call { order: 3; margin: 0 0 10px !important; }
+  .tcfh-mhero :is(.hero__btn-outline, .county-hero__cta-row .btn-outline, .fc-hero__call):not(.tcfh-d) {
+    display: flex !important; align-items: center; justify-content: center; gap: 6px; width: 100% !important; box-sizing: border-box !important;
+    min-height: 0 !important; padding: 8px 16px !important; border: 2px solid rgba(255, 255, 255, .75) !important; border-radius: 6px !important;
+    background: transparent !important; color: #fff !important; font-size: 15px !important; font-weight: 600 !important;
+    text-decoration: none !important; line-height: 1.2 !important;
+  }
+  .tcfh-mhero .fc-hero__call svg { color: #fff !important; }
+  /* Situation heroes are white, so their call button has a dark outline */
+  .tcfh-mhero .sit-hero__phone { order: 3; margin: 0 0 10px !important; font-size: 15px !important; }
+  .tcfh-mhero .sit-hero__phone a {
+    display: flex !important; align-items: center; justify-content: center; gap: 6px; width: 100%; box-sizing: border-box;
+    padding: 8px 16px; border: 2px solid #3D3D3D; border-radius: 6px; color: #3D3D3D !important;
+    font-weight: 600; text-decoration: none; line-height: 1.2;
+  }
+
+  /* 5. Main hero checkmarks on one line above the form (city, county,
+        situation and foreclosure checkmarks stay below the form) */
+  .tcfh-mhero .hero__trust-row {
+    order: 4; display: flex !important; flex-wrap: nowrap !important; gap: 10px !important;
+    font-size: 12px !important; white-space: nowrap; margin: 0 0 12px !important;
+  }
+  .tcfh-mhero .hero__trust-row svg { width: 14px; height: 14px; }
+
+  /* 6. Compact form card: 34px fields, 14px text (iPhone tap-zoom is
+        turned off in header.php's viewport tag, so 14px does not zoom) */
+  .tcfh-mhero :is(.hero__inner > .hero__form-card, .county-hero__map-col, .sit-hero__form-wrap, .fc-hero__form-wrap) {
+    order: 5; width: 100% !important; max-width: 100% !important; margin: 0 0 18px !important;
+  }
+  .tcfh-mhero :is(.hero__form-card, .sit-hero__form-card, .fc-hero__form-card) {
+    padding: 14px 14px 10px !important; border-radius: 12px !important; margin: 0 !important;
+    width: 100% !important; max-width: 100% !important; box-sizing: border-box !important;
+  }
+  .tcfh-mhero :is(.form-card__title, .sit-hero__form-title, .fc-hero__form-title) { font-size: 18px !important; line-height: 1.2 !important; margin: 0 0 1px !important; }
+  .tcfh-mhero :is(.form-card__sub, .sit-hero__form-sub, .fc-hero__form-sub) { font-size: 12.5px !important; line-height: 1.3 !important; margin: 0 0 10px !important; }
+  .tcfh-mhero :is(.hero__form-card, .sit-hero__form-card, .fc-hero__form-card) .form-group { margin-bottom: 8px !important; }
+  .tcfh-mhero :is(.hero__form-card, .sit-hero__form-card, .fc-hero__form-card) label { font-size: 12px !important; line-height: 1.25 !important; margin: 0 0 3px !important; }
+  .tcfh-mhero :is(.hero__form-card, .sit-hero__form-card, .fc-hero__form-card) input:not([type=hidden]) {
+    height: 34px !important; min-height: 34px !important; padding: 0 10px !important; font-size: 14px !important;
+    border-radius: 7px !important; box-sizing: border-box !important;
+  }
+  .tcfh-mhero :is(.hero__form-card, .sit-hero__form-card, .fc-hero__form-card) input::placeholder { font-size: 14px !important; }
+  .tcfh-mhero :is(.hero__form-card, .sit-hero__form-card, .fc-hero__form-card) button[type=submit] {
+    min-height: 46px !important; height: 46px !important; padding: 0 16px !important; margin-top: 4px !important; font-size: 16px !important;
+  }
+  .tcfh-mhero :is(.hero__form-card, .sit-hero__form-card, .fc-hero__form-card) .form-disclaimer { font-size: 11.5px !important; margin: 6px 0 0 !important; }
+}
+/* Very narrow phones: let the checkmarks wrap instead of running off screen */
+@media (max-width: 359px) {
+  .tcfh-mhero .hero__trust-row { flex-wrap: wrap !important; white-space: normal; }
+}

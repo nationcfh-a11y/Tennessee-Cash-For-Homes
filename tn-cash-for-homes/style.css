@@ -6284,3 +6284,7 @@ div.related-posts,
   .chamber-badges--small { grid-template-columns: 1fr; max-width: none; }
   .chamber-badges--small .chamber-badge__name { max-width: none; }
 }
+
+/* Phone-only bits of the mobile hero (short intro line, "or call" label, phone icon).
+   Hidden everywhere; mobile-optimization.css shows them at 768px and below. */
+.tcfh-m { display: none !important; }

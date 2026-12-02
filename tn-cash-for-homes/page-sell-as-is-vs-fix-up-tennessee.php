@@ -105,7 +105,7 @@ $cva_hero_ph  = include get_template_directory() . '/hero-placeholders.php';
 $cva_hero_url = get_template_directory_uri() . '/brand_assets/hero-house-' . $cva_hero_n;
 $cva_check    = '<svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>';
 ?>
-<section class="county-hero county-hero--photo" id="hero-form">
+<section class="county-hero county-hero--photo tcfh-mhero" id="hero-form">
   <picture>
     <source media="(max-width: 768px)" srcset="<?php echo esc_url( $cva_hero_url . '-mobile.webp' ); ?>" width="1232" height="1120" />
     <img class="county-hero__bg"
@@ -127,7 +127,7 @@ $cva_check    = '<svg width="18" height="18" fill="currentColor" viewBox="0 0 20
         </nav>
         <div class="hero__badge county-hero__badge">As-Is or Fix Up?</div>
         <h1 class="county-hero__title">Sell As-Is or Fix Up First in Tennessee</h1>
-        <p class="county-hero__subtitle">What fixing up really costs, which repairs pay off, and when selling as-is leaves you with more.</p>
+        <p class="county-hero__subtitle"><?php echo tcfh_hero_intro( "What fixing up really costs, which repairs pay off, and when selling as-is leaves you with more.", "What fixing up really costs, and what it earns." ); ?></p>
         <p class="cva-byline"><span class="cva-byline__long">By the Tennessee Cash For Homes team <span aria-hidden="true">&middot;</span> Last updated <?php echo esc_html( get_the_modified_date( 'F j, Y' ) ); ?></span><span class="cva-byline__short">Updated <?php echo esc_html( get_the_modified_date( 'M j, Y' ) ); ?></span></p>
         <div class="hero__trust county-hero__trust">
           <div class="hero__trust-item"><?php echo $cva_check; ?>Zero fees or commissions</div>
@@ -137,7 +137,8 @@ $cva_check    = '<svg width="18" height="18" fill="currentColor" viewBox="0 0 20
         </div>
         <div class="county-hero__cta-row">
           <a href="#get-offer" class="btn-primary">Get My Free Cash Offer &rarr;</a>
-          <a href="#compare" class="btn-outline">See the Comparison</a>
+          <a href="#compare" class="btn-outline tcfh-d">See the Comparison</a>
+          <a href="tel:+16158018126" class="btn-outline tcfh-m"><?php echo tcfh_hero_phone_icon(); ?><span>or call (615) 801-8126</span></a>
         </div>
       </div>
       <div class="county-hero__map-col">

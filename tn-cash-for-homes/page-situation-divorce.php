@@ -6,6 +6,7 @@ $situation_title = 'Selling Your House During Divorce in Tennessee';
 $situation_slug = 'sell-my-house-divorce-tennessee';
 $situation_h1 = 'Sell Your House Fast During Divorce in Tennessee';
 $situation_subheadline = 'When divorce forces a home sale you need a fast, fair, and drama-free solution. We make the process simple so both parties can move forward with their lives.';
+$situation_subheadline_short = 'A fast, fair sale so you can both move on.'; // one line shown on phones in the hero
 $situation_description_1 = 'Going through a divorce is emotionally exhausting. The last thing you need is a complicated, drawn-out home sale adding more stress to an already difficult time. At Tennessee Cash For Homes we specialize in working with divorcing couples who need to sell their marital home quickly and fairly. We deal directly with both parties or their attorneys to make the process as smooth as possible.';
 $situation_description_2 = 'A traditional home sale during divorce can take months of showings, negotiations, repairs, and waiting. That is months more of shared financial obligations, tension, and delays in both parties moving forward. We make a fair cash offer and can close in as little as 7 days so both of you can get the proceeds split and start your new chapters. No repairs, no agent commissions eating into the proceeds, and no waiting.';
 $situation_bullets = [

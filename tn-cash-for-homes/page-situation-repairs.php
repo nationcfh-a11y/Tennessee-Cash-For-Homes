@@ -6,6 +6,7 @@ $situation_title = 'Sell Your House As-Is Without Making Repairs in Tennessee';
 $situation_slug = 'sell-house-as-is-tennessee';
 $situation_h1 = 'Sell Your House As-Is For Cash in Tennessee: No Repairs Needed';
 $situation_subheadline = 'Your house needs work and you do not want to deal with contractors, costs, and delays. We buy Tennessee homes in any condition, with no repairs, no cleanup, and no hassle.';
+$situation_subheadline_short = 'We buy Tennessee homes in any condition.'; // one line shown on phones in the hero
 $situation_description_1 = 'Maybe the roof needs replacing. Maybe the foundation has issues. Maybe the home is outdated, has water damage, or has been sitting vacant for years. Whatever condition your Tennessee home is in we want to buy it. At Tennessee Cash For Homes we have purchased homes with every kind of issue imaginable and we never ask sellers to fix anything before closing.';
 $situation_description_2 = 'Traditional buyers using mortgage financing often cannot purchase homes that need major work because lenders require the home to be in livable condition. That means your pool of buyers is limited and those who do make offers often demand steep repair credits or price reductions. When you sell to us you get a fair cash offer based on the home as it sits right now, with no negotiations over repairs, no contractor delays, and no uncertainty.';
 $situation_compare_link = [

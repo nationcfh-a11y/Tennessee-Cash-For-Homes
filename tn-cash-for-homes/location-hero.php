@@ -16,6 +16,7 @@
  *   name      city or county name
  *   h1        the page H1
  *   subtitle  optional, replaces the default intro
+ *   subtitle_short  optional one-line intro for phones (default: opening sentences up to 46 characters)
  *   link      optional [ 'url' => ..., 'text' => ... ], a text link under the intro
  *   id_prefix optional prefix for the form field ids (default 'loc')
  */
@@ -71,7 +72,7 @@ $tcfh_star  = '<svg width="16" height="16" fill="currentColor" viewBox="0 0 20 2
 $tcfh_id    = $tcfh_prefix . '-%s-' . $tcfh_slug;
 ?>
 <!-- ── LOCATION HERO ── -->
-<section class="county-hero county-hero--photo<?php echo 'city' === $tcfh_type ? ' city-page' : ''; ?>">
+<section class="county-hero county-hero--photo tcfh-mhero<?php echo 'city' === $tcfh_type ? ' city-page' : ''; ?>">
   <picture>
     <source media="(max-width: 768px)" srcset="<?php echo esc_url( $tcfh_base . '-mobile.webp' ); ?>" width="1232" height="1120" />
     <img class="county-hero__bg"
@@ -97,8 +98,8 @@ $tcfh_id    = $tcfh_prefix . '-%s-' . $tcfh_slug;
           <span><?php echo esc_html( $tcfh_name ); ?></span>
         </nav>
         <div class="hero__badge county-hero__badge"><?php echo esc_html( $tcfh_name ); ?> Cash Home Buyers</div>
-        <h1 class="county-hero__title"><?php echo esc_html( $args['h1'] ); ?></h1>
-        <p class="county-hero__subtitle"><?php echo esc_html( $tcfh_subtitle ); ?></p>
+        <h1 class="county-hero__title"<?php echo tcfh_hero_h1_style( $args['h1'] ); ?>><?php echo esc_html( $args['h1'] ); ?></h1>
+        <p class="county-hero__subtitle"><?php echo tcfh_hero_intro( $tcfh_subtitle, ! empty( $args['subtitle_short'] ) ? $args['subtitle_short'] : '' ); ?></p>
         <?php if ( ! empty( $args['link'] ) ) : ?>
         <p class="county-hero__link"><a href="<?php echo esc_url( $args['link']['url'] ); ?>"><?php echo esc_html( $args['link']['text'] ); ?> &rarr;</a></p>
         <?php endif; ?>
@@ -115,7 +116,7 @@ $tcfh_id    = $tcfh_prefix . '-%s-' . $tcfh_slug;
         </div>
         <div class="county-hero__cta-row">
           <a href="<?php echo esc_url( home_url('/#hero-form') ); ?>" class="btn-primary">Get My Free Cash Offer &rarr;</a>
-          <a href="tel:+16158018126" class="btn-outline">Call Us Today - (615) 801-8126</a>
+          <a href="tel:+16158018126" class="btn-outline"><?php echo tcfh_hero_phone_icon(); ?><span><span class="tcfh-d">Call Us Today - </span><span class="tcfh-m">or call </span>(615) 801-8126</span></a>
         </div>
       </div>
 

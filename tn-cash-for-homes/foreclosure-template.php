@@ -107,7 +107,7 @@ if ( $fc_is_statewide ) {
 <!-- ══════════════════════════════════════════════
      1. HERO SECTION (with form)
      ══════════════════════════════════════════════ -->
-<section class="fc-hero">
+<section class="fc-hero tcfh-mhero">
   <div class="hero__overlay"></div>
   <div class="container">
     <div class="fc-hero__grid">
@@ -115,8 +115,8 @@ if ( $fc_is_statewide ) {
       <!-- LEFT: Content -->
       <div class="fc-hero__content">
         <span class="fc-hero__eyebrow"><?php echo esc_html( $fc_city_name ); ?> Foreclosure Help</span>
-        <h1 class="fc-hero__h1">Facing Foreclosure in <?php echo esc_html( $fc_city_name . $fc_state_suffix ); ?>? We Can Help.</h1>
-        <p class="fc-hero__sub">You have options. Tennessee Cash For Homes buys houses fast for cash to help <?php echo esc_html( $fc_city_name ); ?> homeowners stop foreclosure before it is too late.</p>
+        <h1 class="fc-hero__h1"<?php echo tcfh_hero_h1_style( 'Facing Foreclosure in ' . $fc_city_name . $fc_state_suffix . '? We Can Help.', -0.015 ); ?>>Facing Foreclosure in <?php echo esc_html( $fc_city_name . $fc_state_suffix ); ?>? We Can Help.</h1>
+        <p class="fc-hero__sub"><?php echo tcfh_hero_intro( 'You have options. Tennessee Cash For Homes buys houses fast for cash to help ' . $fc_city_name . ' homeowners stop foreclosure before it is too late.' ); ?></p>
         <ul class="fc-hero__checks">
           <li><svg width="20" height="20" fill="#84CC9C" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Stop the foreclosure process</li>
           <li><svg width="20" height="20" fill="#84CC9C" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg> Get a fair cash offer in 24 hours</li>
@@ -126,7 +126,7 @@ if ( $fc_is_statewide ) {
         <div class="fc-hero__ctas">
           <a href="tel:+16158018126" class="fc-hero__call">
             <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-            Call Us Today - (615) 801-8126
+            <span><span class="tcfh-d">Call Us Today - </span><span class="tcfh-m">or call </span>(615) 801-8126</span>
           </a>
           <div class="fc-hero__trust-stars">
             <span class="fc-hero__stars-icons">&#9733;&#9733;&#9733;&#9733;&#9733;</span>

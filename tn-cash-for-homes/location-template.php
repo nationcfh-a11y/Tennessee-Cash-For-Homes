@@ -9,6 +9,7 @@
  *
  * Optional:
  *   hero_subtitle  plain text, replaces the default hero subtitle
+ *   hero_subtitle_short  optional one-line version shown on phones
  *   hero_link      [ 'url' => ..., 'text' => ... ], a text link under the subtitle
  */
 
@@ -51,6 +52,7 @@ get_template_part( 'location-hero', null, array(
     'name'     => $name,
     'h1'       => $h1,
     'subtitle' => ! empty( $city['hero_subtitle'] ) ? $city['hero_subtitle'] : '',
+    'subtitle_short' => ! empty( $city['hero_subtitle_short'] ) ? $city['hero_subtitle_short'] : '',
     'link'     => ! empty( $city['hero_link'] ) ? $city['hero_link'] : null,
     'id_prefix'=> 'loc',
 ) );

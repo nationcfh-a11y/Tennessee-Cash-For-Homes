@@ -2,7 +2,7 @@
 <html <?php language_attributes(); ?>>
 <head>
   <meta charset="<?php bloginfo( 'charset' ); ?>" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" />
   <link rel="icon" type="image/png" href="<?php echo get_template_directory_uri(); ?>/brand_assets/Favicon.png" />
   <link rel="apple-touch-icon" href="<?php echo get_template_directory_uri(); ?>/brand_assets/Favicon.png" />
   <link rel="preload" href="<?php echo esc_url( get_template_directory_uri() ); ?>/fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin />

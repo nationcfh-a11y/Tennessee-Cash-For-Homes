@@ -23,13 +23,13 @@ get_header();
 ?>
 
 <!-- ── SITUATION HERO ── -->
-<section class="sit-hero">
+<section class="sit-hero tcfh-mhero">
   <div class="container">
     <div class="sit-hero__inner">
       <div class="sit-hero__content">
         <span class="sit-hero__badge">Tennessee Cash For Homes</span>
-        <h1 class="sit-hero__h1"><?php echo esc_html( $situation_h1 ); ?></h1>
-        <p class="sit-hero__sub"><?php echo esc_html( $situation_subheadline ); ?></p>
+        <h1 class="sit-hero__h1"<?php echo tcfh_hero_h1_style( $situation_h1 ); ?>><?php echo esc_html( $situation_h1 ); ?></h1>
+        <p class="sit-hero__sub"><?php echo tcfh_hero_intro( $situation_subheadline, isset( $situation_subheadline_short ) ? $situation_subheadline_short : '' ); ?></p>
         <ul class="sit-hero__checks">
           <?php foreach ( array_slice( $situation_bullets, 0, 3 ) as $b ): ?>
           <li>
@@ -39,7 +39,7 @@ get_header();
           <?php endforeach; ?>
         </ul>
         <a href="<?php echo esc_url( home_url( '/#hero-form' ) ); ?>" class="btn-primary">Get My Free Cash Offer &rarr;</a>
-        <p class="sit-hero__phone">Or call us now: <a href="tel:+16158018126">(615) 801-8126</a></p>
+        <p class="sit-hero__phone"><span class="tcfh-d">Or call us now: </span><a href="tel:+16158018126"><?php echo tcfh_hero_phone_icon(); ?><span><span class="tcfh-m">or call </span>(615) 801-8126</span></a></p>
       </div>
       <div class="sit-hero__form-wrap">
         <div class="sit-hero__form-card">

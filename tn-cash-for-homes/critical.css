@@ -204,3 +204,5 @@ img{display:block;max-width:100%}
 }
 /* Land section photo waits until main.js sees the section coming up. */
 .land-section.land-section--lazy{background-image:none;background-color:#2b2f2c}
+
+.tcfh-m{display:none!important}

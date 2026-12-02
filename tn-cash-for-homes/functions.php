@@ -113,6 +113,94 @@ function tcfh_inline_critical_css() {
 add_action( 'wp_head', 'tcfh_inline_critical_css', 1 );
 
 /**
+ * Hero intro paragraph with a one-line version for phones (Dec 2026 mobile
+ * hero). Desktop shows the full text exactly as before. Phones (≤768px, see
+ * "Mobile hero" in mobile-optimization.css) show only the short line, so the
+ * offer form fits on the first screen. The full text stays in the HTML.
+ *
+ * $short: optional. When empty, the short line is the opening sentences that
+ * fit in 46 characters. If none fit, phones show the full text.
+ * Elements with class tcfh-m show on phones only, tcfh-d on desktop only.
+ */
+function tcfh_hero_intro( $full, $short = '' ) {
+    $full = trim( $full );
+    if ( '' === $short ) {
+        foreach ( preg_split( '/(?<=[.!?])\s+/', $full ) as $sentence ) {
+            $try = trim( $short . ' ' . $sentence );
+            if ( strlen( $try ) > 46 ) {
+                break;
+            }
+            $short = $try;
+        }
+    }
+    if ( '' === $short || $short === $full ) {
+        return esc_html( $full );
+    }
+    if ( 0 === strpos( $full, $short ) ) {
+        // Short line is the start of the full text: no repeated words.
+        return esc_html( $short ) . '<span class="tcfh-d">' . esc_html( substr( $full, strlen( $short ) ) ) . '</span>';
+    }
+    return '<span class="tcfh-d">' . esc_html( $full ) . '</span><span class="tcfh-m">' . esc_html( $short ) . '</span>';
+}
+
+/**
+ * Phone size for a hero headline in Poppins Bold, so it wraps to 2 lines at
+ * most. Returns a style attribute setting --tcfh-h1, which only the mobile
+ * hero CSS reads (as min(27px, var(--tcfh-h1))); desktop ignores it.
+ *
+ * Estimates line breaks from Poppins Bold glyph widths (per 1000px of font
+ * size) at a 360px-wide phone, where the headline is 332px wide, with 3%
+ * slack. The size is in vw, so wider phones keep the same line breaks.
+ * $ls_em: the headline's letter-spacing in em (foreclosure heroes use -0.015).
+ */
+function tcfh_hero_h1_style( $text, $ls_em = 0 ) {
+    static $w = array(
+        ' ' => 212, '!' => 392, '"' => 411, '#' => 904, '$' => 658, '%' => 870, '&' => 798, "'" => 221, '(' => 477, ')' => 477,
+        '*' => 534, '+' => 628, ',' => 287, '-' => 580, '.' => 282, '/' => 453, '0' => 652, '1' => 376, '2' => 571, '3' => 605,
+        '4' => 677, '5' => 650, '6' => 637, '7' => 535, '8' => 648, '9' => 615, ':' => 284, ';' => 347, '<' => 551, '=' => 696,
+        '>' => 541, '?' => 538, '@' => 1080, 'A' => 737, 'B' => 659, 'C' => 762, 'D' => 727, 'E' => 541, 'F' => 547, 'G' => 762,
+        'H' => 731, 'I' => 295, 'J' => 578, 'K' => 697, 'L' => 477, 'M' => 918, 'N' => 752, 'O' => 786, 'P' => 624, 'Q' => 788,
+        'R' => 652, 'S' => 615, 'T' => 591, 'U' => 705, 'V' => 730, 'W' => 1052, 'X' => 715, 'Y' => 671, 'Z' => 596, '[' => 510,
+        '\\' => 802, ']' => 510, '^' => 709, '_' => 780, '`' => 291, 'a' => 679, 'b' => 679, 'c' => 605, 'd' => 679, 'e' => 616,
+        'f' => 360, 'g' => 679, 'h' => 674, 'i' => 295, 'j' => 294, 'k' => 618, 'l' => 295, 'm' => 1059, 'n' => 674, 'o' => 637,
+        'p' => 679, 'q' => 679, 'r' => 428, 's' => 558, 't' => 406, 'u' => 674, 'v' => 626, 'w' => 866, 'x' => 588, 'y' => 632,
+        'z' => 496, '{' => 499, '|' => 291, '}' => 499, '~' => 636,
+    );
+    $words = preg_split( '/\s+/', trim( wp_strip_all_tags( $text ) ) );
+    $max_width = 332 * 0.97;
+    for ( $size = 30; $size > 16; $size -= 0.25 ) {
+        $lines = 1;
+        $line  = 0;
+        $space = ( $w[' '] / 1000 + $ls_em ) * $size;
+        foreach ( $words as $word ) {
+            $word_width = 0;
+            foreach ( str_split( $word ) as $ch ) {
+                $word_width += ( ( isset( $w[ $ch ] ) ? $w[ $ch ] : 650 ) / 1000 + $ls_em ) * $size;
+            }
+            if ( 0 == $line ) {
+                $line = $word_width;
+            } elseif ( $line + $space + $word_width <= $max_width ) {
+                $line += $space + $word_width;
+            } else {
+                $lines++;
+                $line = $word_width;
+            }
+        }
+        if ( $lines <= 2 ) {
+            break;
+        }
+    }
+    return ' style="--tcfh-h1:' . round( $size / 3.6, 2 ) . 'vw"';
+}
+
+/**
+ * Phone icon used by the phone-only "or call" buttons in the heroes.
+ */
+function tcfh_hero_phone_icon() {
+    return '<svg class="tcfh-m" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>';
+}
+
+/**
  * Preconnect hints for the YouTube facade on the homepage only.
  * Saves the TCP+TLS handshake when the visitor taps Play, so the iframe
  * starts streaming faster. Gated on is_front_page() so other pages do

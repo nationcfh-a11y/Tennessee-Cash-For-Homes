@@ -6,6 +6,7 @@ $situation_title = 'Sell a House in Probate in Tennessee';
 $situation_slug = 'sell-house-probate-tennessee';
 $situation_h1 = 'Sell a Probate Property Fast For Cash in Tennessee';
 $situation_subheadline = 'Navigating probate while managing a property sale can feel overwhelming. We work alongside probate attorneys and estate administrators to make the process as simple as possible.';
+$situation_subheadline_short = 'We work alongside probate attorneys.'; // one line shown on phones in the hero
 $situation_description_1 = 'Selling a home through the probate process in Tennessee involves legal steps that can feel complicated especially when you are already dealing with the loss of a loved one. As the executor or administrator of an estate you have a responsibility to manage and sell the property efficiently for the benefit of the heirs. At Tennessee Cash For Homes we have extensive experience working with probate sales and we understand how to navigate the process respectfully and efficiently.';
 $situation_description_2 = 'We work directly with probate attorneys and estate administrators to ensure everything is handled properly. Once the court grants permission to sell we can move very quickly to close. There are no repairs needed, no extensive marketing period, and no uncertainty about whether a buyer will qualify for financing. A cash sale is the fastest and cleanest way to settle a probate estate.';
 $situation_bullets = [
