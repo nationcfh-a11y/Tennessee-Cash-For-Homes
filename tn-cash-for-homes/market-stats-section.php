@@ -11,6 +11,11 @@
  *   $ms_name  – display name ("Davidson County" or "Nashville")
  *   $ms_slug  – lookup key in the data file (e.g. "davidson-county" or "nashville")
  *   $ms_type  – "county" or "city"
+ *
+ * Optional (a page written for one place, like Murfreesboro):
+ *   $ms_intro         plain text that replaces the standard intro sentence
+ *   $ms_closing_html  HTML (already escaped by the page) that replaces the closing line
+ * Pages that set neither print exactly what they did before.
  */
 
 $ms_data_file = get_template_directory() . '/market-stats-data.php';
@@ -46,7 +51,11 @@ $ms_tone = function( $card ) {
       <p class="section__eyebrow"><?php echo esc_html( $ms_name ); ?> Housing Market</p>
       <h2 class="section__title"><?php echo esc_html( $ms_name ); ?> Real Estate Market Overview</h2>
     </div>
+    <?php if ( ! empty( $ms_intro ) ) : ?>
+    <p class="market-overview__intro"><?php echo esc_html( $ms_intro ); ?></p>
+    <?php else : ?>
     <p class="market-overview__intro">Here is the <?php echo esc_html( $ms_name ); ?> housing market in the latest public data from Redfin, Zillow, and the U.S. Census Bureau. Each figure shows its source and the period it covers.</p>
+    <?php endif; ?>
     <p class="market-overview__updated">Updated <?php echo esc_html( $ms_all['updated'] ); ?></p>
     <?php if ( $ms_all_scope ) : ?>
     <p class="market-overview__scope-note">Figures for <?php echo esc_html( $ms_name ); ?> are <?php echo esc_html( $ms_all_scope ); ?>.</p>
@@ -73,7 +82,11 @@ $ms_tone = function( $card ) {
       <?php endforeach; ?>
     </div>
 
+    <?php if ( ! empty( $ms_closing_html ) ) : ?>
+    <p class="market-overview__closing"><?php echo $ms_closing_html; ?></p>
+    <?php else : ?>
     <p class="market-overview__closing">Market figures describe typical homes. If yours needs work, or you need a firm closing date, a cash sale to Tennessee Cash For Homes takes the listing, the repairs, and the buyer's financing out of the picture.</p>
+    <?php endif; ?>
   </div>
 </section>
 

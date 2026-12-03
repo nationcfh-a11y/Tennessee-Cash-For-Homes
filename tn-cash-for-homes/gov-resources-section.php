@@ -7,6 +7,12 @@
  *   $gov_name       — display name used in headings (e.g. "Davidson County", "Nashville", "Tennessee")
  *   $gov_county_key — county key used to look up resource URLs (e.g. "Davidson"); empty when $gov_type === 'statewide'
  *   $gov_type       — 'county', 'city', or 'statewide' (statewide mode shows only TN-wide resources)
+ *
+ * Optional (a page written for one place, like Murfreesboro):
+ *   $gov_rows  list of [ 'icon' => assessor|trustee|register|chancery|circuit|thda,
+ *              'label', 'url', 'desc', 'tag' ] shown instead of the county's standard rows
+ *   $gov_eyebrow, $gov_title, $gov_intro  replace the standard heading text
+ * Pages that set none of these print exactly what they did before.
  */
 
 if ( empty( $gov_name ) ) return;
@@ -93,23 +99,48 @@ if ( $gov_type === 'statewide' ) {
 } else {
     $intro_text = 'These resources are provided to help ' . $gov_name . ' homeowners navigate difficult situations like foreclosure, probate, or property taxes in ' . $gov_name . '. Whether you are considering selling your house in ' . $gov_name . ' or just need information, these local offices can help.';
 }
+
+// One list of rows to print: the page's own rows, or the standard ones.
+$gov_list = [];
+if ( ! empty( $gov_rows ) ) {
+    foreach ( $gov_rows as $r ) {
+        $gov_list[] = [
+            'url'   => $r['url'],
+            'icon'  => isset( $gov_icons[ $r['icon'] ] ) ? $gov_icons[ $r['icon'] ] : '',
+            'label' => $r['label'],
+            'desc'  => $r['desc'],
+            'tag'   => isset( $r['tag'] ) ? $r['tag'] : '',
+        ];
+    }
+} else {
+    foreach ( $gov_resources as $type => $url ) {
+        if ( empty( $url ) ) continue;
+        $gov_list[] = [
+            'url'   => $url,
+            'icon'  => isset( $gov_icons[ $type ] )  ? $gov_icons[ $type ]  : '',
+            'label' => isset( $gov_labels[ $type ] ) ? $gov_labels[ $type ] : '',
+            'desc'  => isset( $gov_descs[ $type ] )  ? $gov_descs[ $type ]  : '',
+            'tag'   => isset( $gov_tags[ $type ] )   ? $gov_tags[ $type ]   : '',
+        ];
+    }
+}
 ?>
 
 <!-- ── LOCAL GOVERNMENT RESOURCES ── -->
 <section class="section gov-resources-section">
   <div class="container">
     <div class="section__header section__header--center">
-      <p class="section__eyebrow">Local Resources</p>
-      <h2 class="section__title">Helpful <?php echo esc_html( $gov_name ); ?> Resources for Homeowners</h2>
-      <p class="section__subtitle"><?php echo esc_html( $intro_text ); ?></p>
+      <p class="section__eyebrow"><?php echo esc_html( ! empty( $gov_eyebrow ) ? $gov_eyebrow : 'Local Resources' ); ?></p>
+      <h2 class="section__title"><?php echo esc_html( ! empty( $gov_title ) ? $gov_title : 'Helpful ' . $gov_name . ' Resources for Homeowners' ); ?></h2>
+      <p class="section__subtitle"><?php echo esc_html( ! empty( $gov_intro ) ? $gov_intro : $intro_text ); ?></p>
     </div>
     <div class="gov-resources-list">
-      <?php $row_index = 0; foreach ( $gov_resources as $type => $url ) :
-        if ( empty( $url ) ) continue;
-        $icon  = isset( $gov_icons[ $type ] )  ? $gov_icons[ $type ]  : '';
-        $label = isset( $gov_labels[ $type ] ) ? $gov_labels[ $type ] : '';
-        $desc  = isset( $gov_descs[ $type ] )  ? $gov_descs[ $type ]  : '';
-        $tag   = isset( $gov_tags[ $type ] )   ? $gov_tags[ $type ]   : '';
+      <?php $row_index = 0; foreach ( $gov_list as $gov_row ) :
+        $url   = $gov_row['url'];
+        $icon  = $gov_row['icon'];
+        $label = $gov_row['label'];
+        $desc  = $gov_row['desc'];
+        $tag   = $gov_row['tag'];
         $row_class = ( $row_index % 2 === 1 ) ? ' gov-resource-row--alt' : '';
       ?>
       <div class="gov-resource-row<?php echo $row_class; ?>">

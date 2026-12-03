@@ -6,6 +6,12 @@
  * Expects:
  *   $name    – display name (e.g. "Davidson County" or "Nashville")
  *   $ms_type – 'county' or 'city'
+ *
+ * Optional (a page written for one place, like Murfreesboro):
+ *   $wwh_copy      card text keyed by the card's URL path; replaces the shared variants
+ *   $wwh_subtitle  replaces the standard subtitle
+ *   $wwh_bg        'white' to drop the gray background
+ * Pages that set none of these print exactly what they did before.
  */
 
 $wwh_label = $name; // used in headings and card copy
@@ -119,17 +125,21 @@ $wwh_situations = [
 ?>
 
 <!-- ── WHO WE HELP ── -->
-<section class="section section--alt wwh-section">
+<section class="section<?php echo ( isset( $wwh_bg ) && 'white' === $wwh_bg ) ? '' : ' section--alt'; ?> wwh-section">
   <div class="container">
     <div class="section__header section__header--center">
       <p class="section__eyebrow">Situations We Help With</p>
       <h2 class="section__title">We Help <?php echo esc_html( $wwh_label ); ?> Homeowners In Any Situation</h2>
+      <?php if ( ! empty( $wwh_subtitle ) ) : ?>
+      <p class="section__subtitle"><?php echo esc_html( $wwh_subtitle ); ?></p>
+      <?php else : ?>
       <p class="section__subtitle">No matter what life throws your way, <?php echo esc_html( $wwh_label ); ?> homeowners can sell their house fast for cash. Whether you need to sell your house in <?php echo esc_html( $wwh_label ); ?> due to financial hardship, a life change, or simply because you are ready to move on, we are here to help with a fair offer and a quick closing.</p>
+      <?php endif; ?>
     </div>
     <div class="wwh-grid">
       <?php foreach ( $wwh_situations as $idx => $sit ) :
           $variant = abs( $wwh_hash + $idx ) % 4;
-          $copy    = sprintf( $sit['copy'][ $variant ], $wwh_label );
+          $copy    = ! empty( $wwh_copy[ $sit['url'] ] ) ? $wwh_copy[ $sit['url'] ] : sprintf( $sit['copy'][ $variant ], $wwh_label );
       ?>
       <a href="<?php echo esc_url( home_url( $sit['url'] ) ); ?>" class="wwh-card">
         <div class="wwh-card__icon"><?php echo $sit['icon']; ?></div>

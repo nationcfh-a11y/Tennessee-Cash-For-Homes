@@ -5,12 +5,19 @@
  * Required variables before include:
  *   $faq_name  — display name (e.g. "Williamson County" or "Nashville")
  *   $faq_extra — array of ['q'=>'...','a'=>'...'] unique location questions
+ *
+ * Optional (a page written for one place, like Murfreesboro):
+ *   $faq_base = false  show only $faq_extra, without the five standard questions
+ *   $faq_eyebrow, $faq_title, $faq_subtitle  replace the standard heading text
+ * Pages that set none of these print exactly what they did before.
  */
 
 if ( empty( $faq_name ) || ! isset( $faq_extra ) ) return;
 
+$faq_only_extra = isset( $faq_base ) && false === $faq_base;
+
 // ── Build FAQ items array ──
-$faq_items = [
+$faq_items = $faq_only_extra ? [] : [
     [
         'q' => "How much will you pay for my house in {$faq_name}?",
         'a' => "Every property in {$faq_name} is different, so our offers are based on the home's condition, location, and current market trends. We aim to provide a fair cash offer that reflects the true value of your property. There are no obligations. Request your free offer and decide if it works for you.",
@@ -43,9 +50,9 @@ foreach ( $faq_extra as $item ) {
 <section class="section faq-section">
   <div class="container">
     <div class="section__header section__header--center">
-      <p class="section__eyebrow"><?php echo esc_html( $faq_name ); ?> FAQ</p>
-      <h2 class="section__title">Frequently Asked Questions About Selling Your House in <?php echo esc_html( $faq_name ); ?></h2>
-      <p class="section__subtitle">Get answers to the most common questions homeowners in <?php echo esc_html( $faq_name ); ?> ask before selling their house for cash.</p>
+      <p class="section__eyebrow"><?php echo esc_html( ! empty( $faq_eyebrow ) ? $faq_eyebrow : $faq_name . ' FAQ' ); ?></p>
+      <h2 class="section__title"><?php echo esc_html( ! empty( $faq_title ) ? $faq_title : 'Frequently Asked Questions About Selling Your House in ' . $faq_name ); ?></h2>
+      <p class="section__subtitle"><?php echo esc_html( ! empty( $faq_subtitle ) ? $faq_subtitle : 'Get answers to the most common questions homeowners in ' . $faq_name . ' ask before selling their house for cash.' ); ?></p>
     </div>
     <div class="faq-accordion">
       <?php foreach ( $faq_items as $i => $faq ) : ?>

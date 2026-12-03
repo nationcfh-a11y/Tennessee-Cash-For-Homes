@@ -39,6 +39,17 @@ return array(
             'date'  => 'August 2026',
             'body'  => 'This seller wanted the speed and convenience of a cash sale rather than paying for repairs and waiting on the market. The house needed paint, flooring, landscaping, and minor repairs. We cleared a secondary HVAC lien at closing and closed in about a month.',
         ),
+        // Murfreesboro: ZIP code only, as the owner asked (Dec 2026). No street, no names.
+        'murfreesboro-inherited-out-of-state' => array(
+            'title' => 'Three siblings sold their mother\'s house without coming back to Tennessee',
+            'date'  => 'August 2026 · 37128 area',
+            'body'  => 'After their mother passed away, three adult children in their 20s inherited her house. All three lived out of state and couldn\'t come see the house or make repairs. We went out to the property, sent them photos of its current condition, and agreed on a price that worked for everyone. The house meant a lot to them, but managing it from across the country had become a burden. We closed in 14 days and sent a mobile notary to them, so they could sell without coming back to Tennessee.',
+        ),
+        'murfreesboro-relocation' => array(
+            'title' => 'A couple who needed to move to Chattanooga right away',
+            'date'  => 'September 2026 · 37130 area',
+            'body'  => 'The seller had lost her job and could no longer afford the mortgage. She and her husband found new jobs in Chattanooga and needed to relocate right away. We went out the next day to see the house and talk with them. As part of the deal, we paid for and arranged their moving trucks, so that was one less thing to worry about. We closed in 18 days, and they moved into their new apartment in Chattanooga two days before she started her new job.',
+        ),
         'columbia-bankruptcy' => array(
             'title' => 'Helping a seller through bankruptcy',
             'date'  => 'May 2026',
@@ -49,6 +60,9 @@ return array(
         'columbia'     => array(
             'stories' => array( 'columbia-widow', 'columbia-quick-sale', 'columbia-bankruptcy', 'columbia-out-of-state' ), // newest first
             'facts'   => $tcfh_maury_facts,
+        ),
+        'murfreesboro' => array(
+            'stories' => array( 'murfreesboro-relocation', 'murfreesboro-inherited-out-of-state' ), // newest first
         ),
         'spring-hill'  => array(
             'stories' => array( 'spring-hill-foreclosure' ),
