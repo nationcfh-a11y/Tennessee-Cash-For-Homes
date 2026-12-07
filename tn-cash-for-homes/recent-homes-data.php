@@ -58,6 +58,14 @@ return array(
             'date'  => 'July and September 2026 · 37160 area',
             'body'  => 'A man inherited a piece of land from his mother after she passed away. He was handling probate and her estate, wasn\'t familiar with the traditional sales process, and wanted a cash offer for its speed and convenience. A realtor he spoke with recommended he call us, because we would be a better fit for his situation. From his first call to the sale took about 21 days. He was so happy with how that sale went, with the speed, the efficiency and how honest and transparent we were with him, that in September he sold us his own property too. We closed in less than a month, which let him move out of state and on to his next opportunity.',
         ),
+        // Gallatin: the owner's notes (Dec 2026). ZIP code and month only. Told with
+        // care: nothing about the seller, her children or her finances beyond the
+        // notes, and no dollar amounts.
+        'gallatin-widowed-mother' => array(
+            'title' => 'Helping a recently widowed mother move her family forward',
+            'date'  => 'December 2026 · 37066 area',
+            'body'  => 'A recently widowed single mother of two found us online and needed help fast. We met with her the same day she called. Her house had serious condition problems and needed to be torn down or completely gutted, and the county was taking action on it, so she needed to sell as soon as possible. Selling was her best way forward for her family. We agreed on a price that was higher than she expected, helped her with money before closing so she could get through the move, and closed in less than 14 days.',
+        ),
         'columbia-bankruptcy' => array(
             'title' => 'Helping a seller through bankruptcy',
             'date'  => 'May 2026',
@@ -80,6 +88,14 @@ return array(
                 array( 'value' => '2', 'label' => 'Properties bought from one Shelbyville seller' ),
                 array( 'value' => 'About 21 days', 'label' => 'From his first call to the first sale' ),
                 array( 'value' => 'Under a month', 'label' => 'To close the second sale' ),
+            ),
+        ),
+        'gallatin'     => array(
+            'eyebrow' => 'A Recent Gallatin Sale',
+            'stories' => array( 'gallatin-widowed-mother' ),
+            'facts'   => array(
+                array( 'value' => 'Same day', 'label' => 'We met with her the day she called' ),
+                array( 'value' => 'Under 14 days', 'label' => 'To close the sale' ),
             ),
         ),
         'spring-hill'  => array(

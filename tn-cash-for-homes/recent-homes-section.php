@@ -7,7 +7,8 @@
  *   $rh_slug  page slug ("columbia", "maury-county")
  *   $rh_name  display name ("Columbia", "Maury County")
  *
- * A page entry can set 'heading' to replace the standard section title.
+ * A page entry can set 'heading' to replace the standard section title, and
+ * 'eyebrow' to replace the small "Local Proof" label above it.
  *
  * Quotes print as plain text. No review schema: a quote gets schema only once
  * it is confirmed as a Google review.
@@ -26,7 +27,7 @@ $rh_count = count( $rh_stories );
 <section class="section recent-homes" id="recent-homes">
   <div class="container">
     <div class="section__header section__header--center">
-      <p class="section__eyebrow">Local Proof</p>
+      <p class="section__eyebrow"><?php echo esc_html( ! empty( $rh_page['eyebrow'] ) ? $rh_page['eyebrow'] : 'Local Proof' ); ?></p>
       <?php if ( ! empty( $rh_page['heading'] ) ) : ?>
       <h2 class="section__title"><?php echo esc_html( $rh_page['heading'] ); ?></h2>
       <?php else : ?>
