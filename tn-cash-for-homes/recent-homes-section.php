@@ -7,6 +7,8 @@
  *   $rh_slug  page slug ("columbia", "maury-county")
  *   $rh_name  display name ("Columbia", "Maury County")
  *
+ * A page entry can set 'heading' to replace the standard section title.
+ *
  * Quotes print as plain text. No review schema: a quote gets schema only once
  * it is confirmed as a Google review.
  */
@@ -25,7 +27,11 @@ $rh_count = count( $rh_stories );
   <div class="container">
     <div class="section__header section__header--center">
       <p class="section__eyebrow">Local Proof</p>
+      <?php if ( ! empty( $rh_page['heading'] ) ) : ?>
+      <h2 class="section__title"><?php echo esc_html( $rh_page['heading'] ); ?></h2>
+      <?php else : ?>
       <h2 class="section__title">Recent Homes We&rsquo;ve Bought in <?php echo esc_html( $rh_name ); ?></h2>
+      <?php endif; ?>
       <p class="section__subtitle">Real sales from the past few months. We leave out names and addresses to protect our sellers&rsquo; privacy.</p>
     </div>
 

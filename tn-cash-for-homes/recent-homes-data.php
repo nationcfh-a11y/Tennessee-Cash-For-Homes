@@ -50,6 +50,14 @@ return array(
             'date'  => 'September 2026 · 37130 area',
             'body'  => 'The seller had lost her job and could no longer afford the mortgage. She and her husband found new jobs in Chattanooga and needed to relocate right away. We went out the next day to see the house and talk with them. As part of the deal, we paid for and arranged their moving trucks, so that was one less thing to worry about. We closed in 18 days, and they moved into their new apartment in Chattanooga two days before she started her new job.',
         ),
+        // Shelbyville: the owner's notes (Dec 2026), told as one story about a
+        // repeat seller. ZIP code and month only. Nothing about what was done
+        // with either property after the purchase.
+        'shelbyville-repeat-seller' => array(
+            'title' => 'He sold us his mother\'s land, then came back to sell us his own property',
+            'date'  => 'July and September 2026 · 37160 area',
+            'body'  => 'A man inherited a piece of land from his mother after she passed away. He was handling probate and her estate, wasn\'t familiar with the traditional sales process, and wanted a cash offer for its speed and convenience. A realtor he spoke with recommended he call us, because we would be a better fit for his situation. From his first call to the sale took about 21 days. He was so happy with how that sale went, with the speed, the efficiency and how honest and transparent we were with him, that in September he sold us his own property too. We closed in less than a month, which let him move out of state and on to his next opportunity.',
+        ),
         'columbia-bankruptcy' => array(
             'title' => 'Helping a seller through bankruptcy',
             'date'  => 'May 2026',
@@ -63,6 +71,16 @@ return array(
         ),
         'murfreesboro' => array(
             'stories' => array( 'murfreesboro-relocation', 'murfreesboro-inherited-out-of-state' ), // newest first
+        ),
+        'shelbyville'  => array(
+            // The first purchase was land, so the heading says properties, not homes.
+            'heading' => 'Recent Properties We’ve Bought in Shelbyville',
+            'stories' => array( 'shelbyville-repeat-seller' ),
+            'facts'   => array(
+                array( 'value' => '2', 'label' => 'Properties bought from one Shelbyville seller' ),
+                array( 'value' => 'About 21 days', 'label' => 'From his first call to the first sale' ),
+                array( 'value' => 'Under a month', 'label' => 'To close the second sale' ),
+            ),
         ),
         'spring-hill'  => array(
             'stories' => array( 'spring-hill-foreclosure' ),
