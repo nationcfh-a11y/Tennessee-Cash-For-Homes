@@ -1644,7 +1644,14 @@ function tcfh_handle_legacy_redirects() {
 
     $path = trim( wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ) ?? '', '/' );
     if ( isset( $map[ $path ] ) ) {
-        wp_safe_redirect( home_url( $map[ $path ] ), 301 );
+        // Carry the query string through, so an ad click keeps its click ID
+        // (gclid) and UTM tags. Without it the conversion can't be credited.
+        $target = home_url( $map[ $path ] );
+        $query  = wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_QUERY );
+        if ( $query ) {
+            $target .= '?' . $query;
+        }
+        wp_safe_redirect( $target, 301 );
         exit;
     }
 }
