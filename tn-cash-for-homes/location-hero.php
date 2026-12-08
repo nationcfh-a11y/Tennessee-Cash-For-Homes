@@ -62,9 +62,16 @@ $tcfh_hero_photos = array(
     9  => array( 919, 52, 53 ),
     10 => array( 969, 50, 48 ),
 );
+// Bump a photo's number here when its -mobile file is replaced. Theme images
+// are cached for a year (browsers and the host's edge cache), so a new file at
+// the same address isn't picked up until the address changes.
+$tcfh_mobile_ver = array(
+    4 => 2, // Dec 8 2026: 240KB to 125KB
+);
 $tcfh_n     = isset( $tcfh_hero_by_slug[ $tcfh_slug ] ) ? $tcfh_hero_by_slug[ $tcfh_slug ] : 10;
 $tcfh_photo = $tcfh_hero_photos[ $tcfh_n ];
 $tcfh_base  = get_template_directory_uri() . '/brand_assets/hero-house-' . $tcfh_n;
+$tcfh_mobile_src = $tcfh_base . '-mobile.webp' . ( isset( $tcfh_mobile_ver[ $tcfh_n ] ) ? '?v=' . (int) $tcfh_mobile_ver[ $tcfh_n ] : '' );
 $tcfh_ph    = include get_template_directory() . '/hero-placeholders.php';
 
 $tcfh_check = '<svg width="18" height="18" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>';
@@ -74,7 +81,7 @@ $tcfh_id    = $tcfh_prefix . '-%s-' . $tcfh_slug;
 <!-- ── LOCATION HERO ── -->
 <section class="county-hero county-hero--photo tcfh-mhero<?php echo 'city' === $tcfh_type ? ' city-page' : ''; ?>">
   <picture>
-    <source media="(max-width: 768px)" srcset="<?php echo esc_url( $tcfh_base . '-mobile.webp' ); ?>" width="1232" height="1120" />
+    <source media="(max-width: 768px)" srcset="<?php echo esc_url( $tcfh_mobile_src ); ?>" width="1232" height="1120" />
     <img class="county-hero__bg"
       src="<?php echo esc_url( $tcfh_base . '.webp' ); ?>"
       srcset="<?php echo esc_url( $tcfh_base . '-800w.webp' ); ?> 800w, <?php echo esc_url( $tcfh_base . '.webp' ); ?> 1600w, <?php echo esc_url( $tcfh_base . '-2048w.webp' ); ?> 2048w"
