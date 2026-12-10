@@ -1454,7 +1454,7 @@ function tcfh_reviews_for( $carousel ) {
  * site changes with it. Not used in schema: the site publishes no rating
  * markup about itself.
  */
-const TCFH_GOOGLE_REVIEW_TOTAL = 109;
+const TCFH_GOOGLE_REVIEW_TOTAL = 112;
 const TCFH_GOOGLE_REVIEWS_URL  = 'https://www.google.com/maps/search/?api=1&query=Tennessee+Cash+For+Homes';
 
 function tcfh_google_reviews_link( $label = '%d five-star Google reviews' ) {
