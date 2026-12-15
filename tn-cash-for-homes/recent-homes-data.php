@@ -71,6 +71,62 @@ return array(
             'date'  => 'May 2026',
             'body'  => 'A Columbia homeowner going through bankruptcy had run out of money, and their house needed roof, foundation, basement, and upstairs work, so listing it wasn\'t realistic. We worked directly with their bankruptcy attorney, closed in about 30 days, put money in the seller\'s pocket, and helped them find a new place to live.',
         ),
+        // Clarksville: only the owner's facts (Dec 14 2026). All five are in ZIP 37042,
+        // confirmed by the owner (story 1 against public property listings, 2 to 5
+        // against the CRM records); the ZIP is named once, in the section subtitle.
+        // 'body' is the short blurb; 'more' is the rest of the story, shown by the
+        // expand control: 'This purchase' holds only the owner's facts, 'In general'
+        // explains that kind of sale and makes no claim about this purchase.
+        // Months were not supplied, so no dates. No photos (owner's decision). No
+        // seller details, addresses, motivations, extra property details, terms,
+        // quotes or timeframes beyond the facts given. Subject-to text: the loan
+        // stayed in place, was not paid off or transferred, and stays in the
+        // original borrower's name; no assumption and no release (owner to approve).
+        // Related guides were read before linking (Dec 15 2026).
+        'clarksville-extensive-work' => array(
+            'title'   => 'A Clarksville property that needed extensive work',
+            'body'    => 'This property needed extensive work, and the purchase closed in less than 14 days.',
+            'more'    => array(
+                array( 'label' => 'This purchase', 'text' => 'Our team met on site and looked at the property, then made an offer.' ),
+                array( 'label' => 'In general', 'text' => 'An owner whose house needs major work can pay for repairs before selling or sell it as it is. In an as-is sale, the buyer takes the property in its current condition, so the seller does not have to fund repairs or wait for them before closing. Condition can also limit who is able to buy: FHA and VA loans have minimum property standards, so a house with serious problems may not qualify for that financing until it is repaired.' ),
+            ),
+            'related' => array( 'url' => '/sell-as-is-vs-fix-up-tennessee/', 'text' => 'Sell As-Is or Fix Up in Tennessee: Costs and Risks Compared' ),
+        ),
+        'clarksville-subject-to' => array(
+            'title'   => 'A purchase subject to the existing financing',
+            'body'    => 'We bought this property while the loan already on it stayed in place, and the purchase closed in less than 30 days.',
+            'more'    => array(
+                array( 'label' => 'This purchase', 'text' => 'That is what buying subject to the existing financing means. The loan was not paid off when the sale closed, and it was not transferred to us or taken over in our name. It stayed in the original borrower’s name.' ),
+                array( 'label' => 'In general', 'text' => 'This is not a loan assumption, where the lender approves a new borrower to take over the loan. In a subject-to sale, the original borrower stays legally responsible for the loan until it is paid off, and missed payments would show up on that borrower’s credit. Most mortgages also include a due-on-sale clause, which lets the lender require the full balance when the property changes hands. Anyone considering this kind of sale should have a real estate attorney review it first.' ),
+            ),
+            'related' => array( 'url' => '/should-i-sell-my-house-subject-to/', 'text' => 'Should I Sell My House Subject-To?' ),
+        ),
+        'clarksville-investor-referral' => array(
+            'title'   => 'A property another investor brought to us',
+            'body'    => 'This property reached us through another investor, and we bought it.',
+            'more'    => array(
+                array( 'label' => 'This purchase', 'text' => 'We bought it subject to the existing financing, so the loan already on it stayed in place and was not paid off at closing.' ),
+                array( 'label' => 'In general', 'text' => 'When a loan stays in place after a sale, three details matter: who makes the monthly payments, how the seller can confirm they are being made, and what happens if they stop. Those terms belong in the written purchase agreement, signed before closing. The loan remains in the original borrower’s name until it is paid off, for example when the property is sold again or refinanced.' ),
+            ),
+        ),
+        'clarksville-agent-listing' => array(
+            'title'   => 'A listed property, through an agent who knew our team',
+            'body'    => 'This property was already listed for sale when its listing agent reached out to us.',
+            'more'    => array(
+                array( 'label' => 'This purchase', 'text' => 'The agent already knew our team, and we bought the property. Being listed with an agent did not rule out a sale to us.' ),
+                array( 'label' => 'In general', 'text' => 'If your Clarksville house is listed and you would like an offer from us, your listing agent can contact us, as this agent did. Your listing agreement stays in effect for its term, and it sets the commission owed if the house sells, including a sale to a cash buyer. Read its terms, or ask your agent, before you accept an offer.' ),
+            ),
+            'related' => array( 'url' => '/cash-buyer-vs-agent-tennessee/', 'text' => 'Cash Buyer vs Agent in Tennessee: Costs Compared' ),
+        ),
+        'clarksville-off-market-cash' => array(
+            'title'   => 'An off-market property bought for cash',
+            'body'    => 'We bought this property for cash, and the sale closed very quickly.',
+            'more'    => array(
+                array( 'label' => 'This purchase', 'text' => 'It was off-market, meaning it was not listed for sale. Because we paid cash, no buyer’s loan was involved.' ),
+                array( 'label' => 'In general', 'text' => 'Selling off-market skips the public listing, the open houses and the run of showings. A cash purchase does not depend on a buyer’s loan approval or a lender’s appraisal, so those steps drop out of the timeline. What still sets the pace is the title work: the title search, payoff statements for any loans, and clearing anything recorded against the property.' ),
+            ),
+            'related' => array( 'url' => '/what-cash-for-homes-means-in-middle-tennessee/', 'text' => 'What Cash for Homes Means When Selling a House in Middle Tennessee' ),
+        ),
     ),
     'pages' => array(
         'columbia'     => array(
@@ -109,6 +165,14 @@ return array(
                 array( 'url' => '/where-we-buy/columbia/#recent-homes', 'text' => 'Columbia' ),
                 array( 'url' => '/where-we-buy/spring-hill/#recent-homes', 'text' => 'Spring Hill' ),
             ),
+        ),
+        'clarksville'  => array(
+            'eyebrow'     => 'Five Clarksville Purchases',
+            'heading'     => 'Properties We’ve Bought in Clarksville',
+            // No "past few months": the months have not been confirmed.
+            'subtitle'    => 'Five purchases we made in Clarksville’s 37042 ZIP code. Open a card to see how that purchase came together and how that kind of sale works in general. Every sale is different, and we leave out names and addresses to protect our sellers’ privacy.',
+            'center_last' => true, // rows of two, two, then one centered (one column on phones)
+            'stories'     => array( 'clarksville-extensive-work', 'clarksville-subject-to', 'clarksville-investor-referral', 'clarksville-agent-listing', 'clarksville-off-market-cash' ), // owner's order; reorder newest first once months are known
         ),
     ),
 );
