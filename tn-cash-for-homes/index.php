@@ -4,7 +4,8 @@
   <div class="container">
     <?php if ( is_archive() || is_home() ) : ?>
       <header class="archive-header" style="margin-bottom: 32px;">
-        <h1><?php echo esc_html( get_the_archive_title() ); ?></h1>
+        <?php // WordPress wraps the name in <span>; drop the tags so the heading reads "Category: Selling Guide", not code. ?>
+        <h1><?php echo esc_html( wp_strip_all_tags( get_the_archive_title() ) ); ?></h1>
       </header>
     <?php endif; ?>
 

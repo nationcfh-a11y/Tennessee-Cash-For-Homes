@@ -7,6 +7,9 @@
  * U.S. Census Bureau. Each card prints its own source and period, and a card
  * that uses county figures for a city says so. Nothing here is hand-entered.
  *
+ * No FAQ schema here: Google wants FAQ markup only for questions visitors can
+ * see on the page, and this section shows stat cards, not questions.
+ *
  * Expected variables before include:
  *   $ms_name  – display name ("Davidson County" or "Nashville")
  *   $ms_slug  – lookup key in the data file (e.g. "davidson-county" or "nashville")
@@ -25,7 +28,6 @@ $ms_all = include $ms_data_file;
 if ( empty( $ms_all['pages'][ $ms_slug ]['cards'] ) ) return;
 
 $ms_cards = $ms_all['pages'][ $ms_slug ]['cards'];
-$ms_by    = array_column( $ms_cards, null, 'key' );
 
 // When every card is county data (Antioch, Old Hickory), say so once under the
 // heading instead of on all eight cards.
@@ -89,37 +91,6 @@ $ms_tone = function( $card ) {
     <?php endif; ?>
   </div>
 </section>
-
-<?php
-// FAQ schema built only from figures shown above, with their sources.
-$ms_faq = array();
-if ( isset( $ms_by['median_sale_price'] ) ) {
-    $c = $ms_by['median_sale_price'];
-    $ms_faq[] = array(
-        'q' => "What is the median home sale price in {$ms_name}?",
-        'a' => "The median sale price in {$ms_name} was {$c['value']}" . ( ! empty( $c['scope'] ) ? " ({$c['scope']})" : '' ) . '. ' . $c['source'] . '.',
-    );
-}
-if ( isset( $ms_by['median_dom'] ) ) {
-    $c = $ms_by['median_dom'];
-    $ms_faq[] = array(
-        'q' => "How long do homes take to sell in {$ms_name}?",
-        'a' => "The median home in {$ms_name} spent {$c['value']} on the market" . ( ! empty( $c['scope'] ) ? " ({$c['scope']})" : '' ) . '. ' . $c['source'] . '. Tennessee Cash For Homes can make a cash offer in 24 hours and close in as little as 7 days.',
-    );
-}
-$ms_faq[] = array(
-    'q' => "Can I sell my house fast for cash in {$ms_name}?",
-    'a' => "Yes. Tennessee Cash For Homes buys houses in {$ms_name} for cash in any condition. We make fair offers within 24 hours, charge no fees or commissions, and can close in as little as 7 days.",
-);
-$ms_schema = array(
-    '@context'   => 'https://schema.org',
-    '@type'      => 'FAQPage',
-    'mainEntity' => array_map( function( $f ) {
-        return array( '@type' => 'Question', 'name' => $f['q'], 'acceptedAnswer' => array( '@type' => 'Answer', 'text' => $f['a'] ) );
-    }, $ms_faq ),
-);
-?>
-<script type="application/ld+json"><?php echo wp_json_encode( $ms_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ); ?></script>
 
 <style>
 /* ── Market Stats Section ── */
