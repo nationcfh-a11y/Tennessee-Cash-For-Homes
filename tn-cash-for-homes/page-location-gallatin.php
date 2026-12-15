@@ -481,15 +481,7 @@ $faq_extra    = array_values( array_filter( array(
 include get_template_directory() . '/faq-section.php';
 
 // ── 12. Nearby Areas We Buy In (same chip design as the other city pages)
-$gl_area_pages = tcfh_area_pages();
-$gl_nearby     = array(
-    tcfh_area_chip( 'sumner-county', $gl_area_pages['counties']['sumner-county'] ),
-    tcfh_area_chip( 'hendersonville', $gl_area_pages['cities']['hendersonville']['anchor'] ),
-    tcfh_area_chip( 'mount-juliet', $gl_area_pages['cities']['mount-juliet']['anchor'] ),
-    tcfh_area_chip( 'lebanon', $gl_area_pages['cities']['lebanon']['anchor'] ),
-    tcfh_area_chip( 'springfield', $gl_area_pages['cities']['springfield']['anchor'] ),
-    tcfh_area_chip( 'nashville', $gl_area_pages['cities']['nashville']['anchor'] ),
-);
+$gl_nearby = array( 'sumner-county', 'hendersonville', 'mount-juliet', 'lebanon', 'springfield', 'nashville' );
 ?>
 
 <!-- ── 12. NEARBY AREAS ── -->
@@ -501,14 +493,16 @@ $gl_nearby     = array(
       <p class="section__subtitle">From Gallatin, our buying area reaches Hendersonville and Nashville to the southwest, Mt. Juliet to the south, Lebanon to the southeast and Springfield to the west.</p>
     </div>
     <div class="area-chips">
-      <?php echo implode( "\n      ", $gl_nearby ); ?>
+      <?php foreach ( $gl_nearby as $gl_slug ) : ?>
+        <?php echo tcfh_area_chip( $gl_slug, tcfh_area_name( $gl_slug ) ); ?>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
 
 <?php
 // ── 13. We Buy Houses for Cash Across Middle Tennessee (shared)
-get_template_part( 'areas-we-serve', null, array( 'background' => 'white' ) );
+get_template_part( 'areas-we-serve', null, array( 'background' => 'white', 'exclude' => $gl_nearby ) );
 ?>
 
 <style>

@@ -432,15 +432,7 @@ $faq_extra    = array_values( array_filter( array(
 include get_template_directory() . '/faq-section.php';
 
 // ── 12. Nearby Areas We Buy In (same chip design as the other city pages)
-$mb_area_pages = tcfh_area_pages();
-$mb_nearby     = array(
-    tcfh_area_chip( 'smyrna', $mb_area_pages['cities']['smyrna']['anchor'] ),
-    tcfh_area_chip( 'la-vergne', $mb_area_pages['cities']['la-vergne']['anchor'] ),
-    tcfh_area_chip( 'rutherford-county', $mb_area_pages['counties']['rutherford-county'] ),
-    tcfh_area_chip( 'lebanon', $mb_area_pages['cities']['lebanon']['anchor'] ),
-    tcfh_area_chip( 'shelbyville', $mb_area_pages['cities']['shelbyville']['anchor'] ),
-    tcfh_area_chip( 'tullahoma', $mb_area_pages['cities']['tullahoma']['anchor'] ),
-);
+$mb_nearby = array( 'smyrna', 'la-vergne', 'rutherford-county', 'lebanon', 'shelbyville', 'tullahoma' );
 ?>
 
 <!-- ── 12. NEARBY AREAS ── -->
@@ -452,14 +444,16 @@ $mb_nearby     = array(
       <p class="section__subtitle">Smyrna and La Vergne share Rutherford County with Murfreesboro. We also buy in the towns around it, from Lebanon to the north to Shelbyville and Tullahoma to the south.</p>
     </div>
     <div class="area-chips">
-      <?php echo implode( "\n      ", $mb_nearby ); ?>
+      <?php foreach ( $mb_nearby as $mb_slug ) : ?>
+        <?php echo tcfh_area_chip( $mb_slug, tcfh_area_name( $mb_slug ) ); ?>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
 
 <?php
 // ── 13. We Buy Houses for Cash Across Middle Tennessee (shared)
-get_template_part( 'areas-we-serve', null, array( 'background' => 'white' ) );
+get_template_part( 'areas-we-serve', null, array( 'background' => 'white', 'exclude' => $mb_nearby ) );
 ?>
 
 <style>

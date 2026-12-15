@@ -448,15 +448,7 @@ $faq_extra    = array_values( array_filter( array(
 include get_template_directory() . '/faq-section.php';
 
 // ── 12. Nearby Areas We Buy In (same chip design as the other city pages)
-$sv_area_pages = tcfh_area_pages();
-$sv_nearby     = array(
-    tcfh_area_chip( 'bedford-county', $sv_area_pages['counties']['bedford-county'] ),
-    tcfh_area_chip( 'tullahoma', $sv_area_pages['cities']['tullahoma']['anchor'] ),
-    tcfh_area_chip( 'coffee-county', $sv_area_pages['counties']['coffee-county'] ),
-    tcfh_area_chip( 'murfreesboro', $sv_area_pages['cities']['murfreesboro']['anchor'] ),
-    tcfh_area_chip( 'rutherford-county', $sv_area_pages['counties']['rutherford-county'] ),
-    tcfh_area_chip( 'columbia', $sv_area_pages['cities']['columbia']['anchor'] ),
-);
+$sv_nearby = array( 'bedford-county', 'tullahoma', 'coffee-county', 'murfreesboro', 'rutherford-county', 'columbia' );
 ?>
 
 <!-- ── 12. NEARBY AREAS ── -->
@@ -468,14 +460,16 @@ $sv_nearby     = array(
       <p class="section__subtitle">Beyond Bedford County, our buying area takes in the cities around it, from Murfreesboro to the north to Tullahoma to the southeast and Columbia to the west.</p>
     </div>
     <div class="area-chips">
-      <?php echo implode( "\n      ", $sv_nearby ); ?>
+      <?php foreach ( $sv_nearby as $sv_slug ) : ?>
+        <?php echo tcfh_area_chip( $sv_slug, tcfh_area_name( $sv_slug ) ); ?>
+      <?php endforeach; ?>
     </div>
   </div>
 </section>
 
 <?php
 // ── 13. We Buy Houses for Cash Across Middle Tennessee (shared)
-get_template_part( 'areas-we-serve', null, array( 'background' => 'white' ) );
+get_template_part( 'areas-we-serve', null, array( 'background' => 'white', 'exclude' => $sv_nearby ) );
 ?>
 
 <style>

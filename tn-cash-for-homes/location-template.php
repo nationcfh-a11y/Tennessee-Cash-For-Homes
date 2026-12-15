@@ -303,14 +303,14 @@ $nearby = ! empty( $nearby_map[ $slug ] ) ? $nearby_map[ $slug ] : array();
     </div>
     <div class="area-chips<?php echo 4 === count( $nearby ) ? ' area-chips--pairs' : ''; ?>">
       <?php foreach ( $nearby as $nearby_slug ) : ?>
-        <?php echo tcfh_area_chip( $nearby_slug, $nearby_cities[ $nearby_slug ]['anchor'] ); ?>
+        <?php echo tcfh_area_chip( $nearby_slug, $nearby_cities[ $nearby_slug ] ); ?>
       <?php endforeach; ?>
     </div>
   </div>
 </section>
 <?php endif; ?>
 
-<?php get_template_part( 'areas-we-serve' ); ?>
+<?php get_template_part( 'areas-we-serve', null, array( 'exclude' => $nearby ) ); ?>
 
 
 <style>

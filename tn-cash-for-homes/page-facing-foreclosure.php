@@ -20,32 +20,31 @@ if ( ! empty( $meta_description ) ) {
 
 get_header();
 
-/* ── City chips: slug under /facing-foreclosure/ => seller-intent link text.
-   The three phrasings rotate row by row (three chips per desktop row) so no
-   column repeats; the long "Sell your house before foreclosure" one goes only
-   on narrow names so it fits one line on desktop. ── */
+/* ── City chips: slug under /facing-foreclosure/ => link text, the place name
+   only. Until Dec 2026 each was a search phrase ("Stop foreclosure in
+   Columbia"). ── */
 $fc_cities = [
-    'columbia'       => 'Stop foreclosure in Columbia',
-    'spring-hill'    => 'Avoid foreclosure in Spring Hill',
-    'smyrna'         => 'Sell your house before foreclosure in Smyrna',
-    'nashville'      => 'Avoid foreclosure in Nashville',
-    'gallatin'       => 'Sell your house before foreclosure in Gallatin',
-    'murfreesboro'   => 'Stop foreclosure in Murfreesboro',
-    'lebanon'        => 'Sell your house before foreclosure in Lebanon',
-    'franklin'       => 'Stop foreclosure in Franklin',
-    'clarksville'    => 'Avoid foreclosure in Clarksville',
-    'hendersonville' => 'Stop foreclosure in Hendersonville',
-    'la-vergne'      => 'Avoid foreclosure in La Vergne',
-    'antioch'        => 'Sell your house before foreclosure in Antioch',
-    'shelbyville'    => 'Avoid foreclosure in Shelbyville',
-    'memphis'        => 'Sell your house before foreclosure in Memphis',
-    'knoxville'      => 'Stop foreclosure in Knoxville',
-    'jackson'        => 'Sell your house before foreclosure in Jackson',
-    'old-hickory'    => 'Stop foreclosure in Old Hickory',
-    'chattanooga'    => 'Avoid foreclosure in Chattanooga',
-    'woodbury'       => 'Stop foreclosure in Woodbury',
-    'crossville'     => 'Avoid foreclosure in Crossville',
-    'mcminnville'    => 'Stop foreclosure in McMinnville',
+    'columbia'       => 'Columbia',
+    'spring-hill'    => 'Spring Hill',
+    'smyrna'         => 'Smyrna',
+    'nashville'      => 'Nashville',
+    'gallatin'       => 'Gallatin',
+    'murfreesboro'   => 'Murfreesboro',
+    'lebanon'        => 'Lebanon',
+    'franklin'       => 'Franklin',
+    'clarksville'    => 'Clarksville',
+    'hendersonville' => 'Hendersonville',
+    'la-vergne'      => 'La Vergne',
+    'antioch'        => 'Antioch',
+    'shelbyville'    => 'Shelbyville',
+    'memphis'        => 'Memphis',
+    'knoxville'      => 'Knoxville',
+    'jackson'        => 'Jackson',
+    'old-hickory'    => 'Old Hickory',
+    'chattanooga'    => 'Chattanooga',
+    'woodbury'       => 'Woodbury',
+    'crossville'     => 'Crossville',
+    'mcminnville'    => 'McMinnville',
 ];
 ?>
 
