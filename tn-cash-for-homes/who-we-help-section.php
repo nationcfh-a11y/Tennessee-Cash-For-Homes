@@ -25,6 +25,7 @@ $wwh_situations = [
     [
         'title'  => 'Facing Foreclosure',
         'url'    => '/sell-my-house-foreclosure-tennessee/',
+        'link'   => 'Sell before foreclosure',
         'icon'   => '<svg width="28" height="28" fill="none" stroke="#84CC9C" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01M3 21h18l-9-16-9 16z"/></svg>',
         'copy'   => [
             'Tennessee law allows lenders to foreclose in as little as 22 days. If you need to sell your house in %s before the auction date, we can close fast and help you avoid the lasting damage a foreclosure leaves on your credit.',
@@ -36,6 +37,7 @@ $wwh_situations = [
     [
         'title'  => 'Going Through Divorce',
         'url'    => '/sell-my-house-divorce-tennessee/',
+        'link'   => 'Sell during a divorce',
         'icon'   => '<svg width="28" height="28" fill="none" stroke="#84CC9C" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/><line x1="6" y1="2" x2="18" y2="22"/></svg>',
         'copy'   => [
             'Dividing property during a divorce in %s adds stress to an already difficult time. Selling your house for cash lets both parties split the proceeds quickly and cleanly without months of listing, showings, and negotiations.',
@@ -47,6 +49,7 @@ $wwh_situations = [
     [
         'title'  => 'Inherited a Property',
         'url'    => '/sell-inherited-house-tennessee/',
+        'link'   => 'Sell an inherited house',
         'icon'   => '<svg width="28" height="28" fill="none" stroke="#84CC9C" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0H5m14 0h2m-2 0v-2M5 21H3m2 0v-2m4-14h2m-2 4h2m4-4h2m-2 4h2"/></svg>',
         'copy'   => [
             'Inheriting a home in %s can come with unexpected costs like property taxes, insurance, and maintenance. If you would rather convert that inherited property to cash than manage it long-distance, we make the process simple with a fair offer.',
@@ -58,6 +61,7 @@ $wwh_situations = [
     [
         'title'  => 'Relocating or Moving',
         'url'    => '/sell-my-house-relocating-tennessee/',
+        'link'   => 'Sell when relocating',
         'icon'   => '<svg width="28" height="28" fill="none" stroke="#84CC9C" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l5.447 2.724A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>',
         'copy'   => [
             'A job transfer or life change that requires leaving %s quickly does not give you time for a traditional listing. We buy houses on your schedule, so you can relocate without paying two mortgages or worrying about a vacant property.',
@@ -69,6 +73,7 @@ $wwh_situations = [
     [
         'title'  => 'Major Repairs Needed',
         'url'    => '/sell-house-as-is-tennessee/',
+        'link'   => 'Sell a house as-is',
         'icon'   => '<svg width="28" height="28" fill="none" stroke="#84CC9C" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.066 2.573c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.573 1.066c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.066-2.573c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/></svg>',
         'copy'   => [
             'Roof damage, foundation issues, or outdated systems can make selling a %s home on the traditional market nearly impossible. We buy houses as-is, so you never have to spend a dime on repairs before closing.',
@@ -80,6 +85,7 @@ $wwh_situations = [
     [
         'title'  => 'Tired Landlord',
         'url'    => '/sell-rental-property-tennessee/',
+        'link'   => 'Sell a rental property',
         'icon'   => '<svg width="28" height="28" fill="none" stroke="#84CC9C" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>',
         'copy'   => [
             'Being a landlord in %s comes with tenant headaches, maintenance calls, and unexpected expenses. If you are ready to walk away from the rental game, we buy investment properties with or without tenants in place.',
@@ -91,6 +97,7 @@ $wwh_situations = [
     [
         'title'  => 'Behind on Taxes',
         'url'    => '/sell-house-behind-on-taxes-tennessee/',
+        'link'   => 'Sell with back taxes owed',
         'icon'   => '<svg width="28" height="28" fill="none" stroke="#84CC9C" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>',
         'copy'   => [
             'Falling behind on property taxes in %s can lead to a tax lien sale, putting your home at risk. Selling to us for cash lets you settle your tax debt and keep the remaining equity rather than losing everything at auction.',
@@ -102,6 +109,7 @@ $wwh_situations = [
     [
         'title'  => 'Downsizing',
         'url'    => '/sell-my-house-downsizing-tennessee/',
+        'link'   => 'Sell to downsize',
         'icon'   => '<svg width="28" height="28" fill="none" stroke="#84CC9C" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1m-2 0h2"/></svg>',
         'copy'   => [
             'Many %s homeowners reach a point where their house is simply more space than they need. Selling for cash makes downsizing easy. Skip the months of listing and showings and move into your next chapter with money in the bank.',
@@ -113,6 +121,7 @@ $wwh_situations = [
     [
         'title'  => 'Probate Sale',
         'url'    => '/sell-house-probate-tennessee/',
+        'link'   => 'Sell a probate property',
         'icon'   => '<svg width="28" height="28" fill="none" stroke="#84CC9C" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>',
         'copy'   => [
             'Navigating probate in Tennessee while managing a %s property can be exhausting. We work directly with executors and administrators to purchase probate properties quickly, simplifying the estate settlement process.',
@@ -145,7 +154,7 @@ $wwh_situations = [
         <div class="wwh-card__icon"><?php echo $sit['icon']; ?></div>
         <h3 class="wwh-card__title"><?php echo esc_html( $sit['title'] . ' in ' . $wwh_label ); ?></h3>
         <p class="wwh-card__copy"><?php echo esc_html( $copy ); ?></p>
-        <span class="wwh-card__link">Learn More &rarr;</span>
+        <span class="wwh-card__link"><?php echo esc_html( $sit['link'] ); ?> &rarr;</span>
       </a>
       <?php endforeach; ?>
     </div>
