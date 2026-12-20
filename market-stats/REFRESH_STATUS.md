@@ -1,12 +1,13 @@
 # Market Stats refresh status
 
-**Last run: November 20, 2026. FAILED. Nothing on the site changed.** The figures still live are from November 4, 2026.
+**Last run: December 20, 2026. FAILED. Nothing on the site changed.** The figures still live are from November 4, 2026.
 
 What failed:
 
 ```
 CHECKS FAILED, nothing written:
   - tennessee: no median_sale_price
+  - woodbury: median_sale_price moved from $265,655 to $343,848 in one refresh (over 25%)
 ```
 
 To retry after fixing it: Actions > Refresh market stats > Run workflow.
@@ -20,4 +21,4 @@ To retry after fixing it: Actions > Refresh market stats > Run workflow.
 
 - cost-vs-value: up to date (2025 edition); no 2026 Nashville page yet.
 - price-drops: up to date. Live figure 20%, published 2026-09-30; no newer Redfin report.
-- buyers-vs-sellers: up to date. Live figure About 2.6, published 2026-11-12; no newer Redfin report.
+- **buyers-vs-sellers: newer Redfin report found.** Live figure About 2.6, published 2026-11-12. 2026-12-09 https://www.redfin.com/news/buyers-vs-sellers-november-2026/
