@@ -130,8 +130,11 @@ return array(
     ),
     'pages' => array(
         'columbia'     => array(
-            'stories' => array( 'columbia-widow', 'columbia-quick-sale', 'columbia-bankruptcy', 'columbia-out-of-state' ), // newest first
-            'facts'   => $tcfh_maury_facts,
+            'eyebrow'  => 'Columbia Sales in 2026',
+            // The four sales closed from April to September 2026 (owner, Dec 21), so no "past few months".
+            'subtitle' => 'Four sales we closed in Columbia in 2026, from April to September. We leave out names and addresses to protect our sellers’ privacy.',
+            'stories'  => array( 'columbia-widow', 'columbia-quick-sale', 'columbia-bankruptcy', 'columbia-out-of-state' ), // newest first
+            'facts'    => $tcfh_maury_facts,
         ),
         'murfreesboro' => array(
             'stories' => array( 'murfreesboro-relocation', 'murfreesboro-inherited-out-of-state' ), // newest first
