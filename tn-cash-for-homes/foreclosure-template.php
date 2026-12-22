@@ -51,7 +51,7 @@ if ( $fc_is_statewide ) {
         ],
         [
             'q' => 'What happens to my credit if my Tennessee house goes to foreclosure?',
-            'a' => 'A completed foreclosure can drop your credit score by 100 to 160 points or more, and it stays on your credit report for 7 years. During that time it can make it very difficult to qualify for a new mortgage, rent an apartment, or get certain jobs. Selling your home before the foreclosure is finalized can significantly reduce this credit damage.',
+            'a' => 'A completed foreclosure stays on your credit report for 7 years from the first missed payment that led to it. In research by FICO, a foreclosure lowered sample credit scores by roughly 85 to 160 points, depending on where the score started. During that time it can make it very difficult to qualify for a new mortgage, rent an apartment, or get certain jobs. Selling your home before the foreclosure sale keeps a foreclosure off your record, though late payments already reported will still show.',
         ],
         [
             'q' => 'How fast can you close if I am facing foreclosure in Tennessee?',
@@ -82,7 +82,7 @@ if ( $fc_is_statewide ) {
         ],
         [
             'q' => 'What happens to my credit if my ' . $fc_city_name . ' house goes to foreclosure?',
-            'a' => 'A completed foreclosure can drop your credit score by 100 to 160 points or more, and it stays on your credit report for 7 years. During that time it can make it very difficult to qualify for a new mortgage, rent an apartment, or get certain jobs. Selling your home before the foreclosure is finalized can significantly reduce this credit damage.',
+            'a' => 'A completed foreclosure stays on your credit report for 7 years from the first missed payment that led to it. In research by FICO, a foreclosure lowered sample credit scores by roughly 85 to 160 points, depending on where the score started. During that time it can make it very difficult to qualify for a new mortgage, rent an apartment, or get certain jobs. Selling your home before the foreclosure sale keeps a foreclosure off your record, though late payments already reported will still show.',
         ],
         [
             'q' => 'How fast can you close if I am facing foreclosure in ' . $fc_city_name . '?',
@@ -334,7 +334,7 @@ get_template_part( 'reviews-section' );
           <span class="fc-process-step__num">2</span>
           <h3 class="fc-process-step__title">Notice of Default</h3>
         </header>
-        <p class="fc-process-step__body">The lender records a formal notice of default. Under Tennessee law (TCA &sect; 35-5-101), the deed of trust gives the trustee the power to sell the property without court involvement. The foreclosure clock officially starts.</p>
+        <p class="fc-process-step__body">The lender sends you a written notice of default. Under Tennessee law (TCA &sect; 35-5-101), the deed of trust gives the trustee the power to sell the property without court involvement. Federal rules generally don't allow the lender to begin the foreclosure process until you are more than 120 days behind on payments.</p>
         <div class="fc-process-step__meta">
           <span class="fc-process-pill">
             <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
@@ -360,7 +360,7 @@ get_template_part( 'reviews-section' );
           <span class="fc-process-step__num">3</span>
           <h3 class="fc-process-step__title">Notice of Sale</h3>
         </header>
-        <p class="fc-process-step__body">The trustee must publish a notice of the foreclosure sale in a newspaper in <?php echo esc_html( $fc_newspaper_phrase ); ?> for three consecutive weeks before the sale date. The borrower must also receive written notice at least 20 days before the scheduled sale.</p>
+        <p class="fc-process-step__body">The trustee must advertise the foreclosure sale at least two times in a newspaper in <?php echo esc_html( $fc_newspaper_phrase ); ?>, with the first notice at least 20 days before the sale. Since July 1, 2025, the notice must also be posted online for at least 20 days in a row, and a copy must be mailed to the borrower by registered or certified mail on or before the first newspaper date.</p>
         <div class="fc-process-step__meta">
           <span class="fc-process-pill">
             <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
@@ -379,7 +379,7 @@ get_template_part( 'reviews-section' );
         <div class="fc-process-step__meta">
           <span class="fc-process-pill fc-process-pill--warning">
             <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
-            Final deadline: once the sale occurs, the homeowner loses all rights to the property
+            Final deadline: after the sale, it is usually too late to sell the house yourself
           </span>
         </div>
       </article>
@@ -390,11 +390,11 @@ get_template_part( 'reviews-section' );
           <span class="fc-process-step__num">5</span>
           <h3 class="fc-process-step__title">Eviction</h3>
         </header>
-        <p class="fc-process-step__body">Tennessee does not provide a statutory right of redemption for non-judicial foreclosures. The new owner can begin eviction proceedings immediately after the sale is confirmed.</p>
+        <p class="fc-process-step__body">Tennessee law gives a two-year right to redeem a home sold at foreclosure, but the deed of trust can waive that right, and deeds of trust frequently do. If yours waives it, the sale is final and the new owner can begin eviction proceedings immediately after the sale is confirmed.</p>
         <div class="fc-process-step__meta">
           <span class="fc-process-pill fc-process-pill--note">
             <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
-            The entire process from notice of sale to eviction can take as little as 60 days
+            Once the notice of sale is published, the timeline can move quickly
           </span>
         </div>
       </article>
